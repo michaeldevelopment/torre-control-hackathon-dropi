@@ -1,0 +1,2068 @@
+{
+ "version": 1,
+ "normalize": "NFD sin tildes, MAYUSCULAS, espacios colapsados, trim",
+ "lookup": "carrier+norm_key; si no hay match, carrier='' (genérico); si no, sin_clasificar",
+ "entries": [
+  {
+   "carrier": "",
+   "raw_status": "PENDIENTE CONFIRMACION",
+   "norm_key": "PENDIENTE CONFIRMACION",
+   "base_state": "pre_despacho",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "",
+   "raw_status": "PENDIENTE",
+   "norm_key": "PENDIENTE",
+   "base_state": "pre_despacho",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "",
+   "raw_status": "GENERANDO_GUIA",
+   "norm_key": "GENERANDO_GUIA",
+   "base_state": "pre_despacho",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "",
+   "raw_status": "ERROR_GENERANDO_GUIA",
+   "norm_key": "ERROR_GENERANDO_GUIA",
+   "base_state": "pre_despacho",
+   "subtype": "error",
+   "is_final": false,
+   "confidence": "alta",
+   "note": "Requiere acción del vendedor"
+  },
+  {
+   "carrier": "",
+   "raw_status": "GUIA_GENERADA",
+   "norm_key": "GUIA_GENERADA",
+   "base_state": "pre_despacho",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "",
+   "raw_status": "GUIA_ANULADA",
+   "norm_key": "GUIA_ANULADA",
+   "base_state": "anulado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "",
+   "raw_status": "CANCELADO",
+   "norm_key": "CANCELADO",
+   "base_state": "anulado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "",
+   "raw_status": "RECHAZADO",
+   "norm_key": "RECHAZADO",
+   "base_state": "sin_clasificar",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "baja",
+   "note": "Verificar: rechazo del cliente vs rechazo del proveedor/bodega"
+  },
+  {
+   "carrier": "",
+   "raw_status": "ENTREGADO",
+   "norm_key": "ENTREGADO",
+   "base_state": "entregado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "",
+   "raw_status": "DEVOLUCION",
+   "norm_key": "DEVOLUCION",
+   "base_state": "devolucion",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "",
+   "raw_status": "NOVEDAD SOLUCIONADA",
+   "norm_key": "NOVEDAD SOLUCIONADA",
+   "base_state": "en_ruta",
+   "subtype": "novedad_resuelta",
+   "is_final": false,
+   "confidence": "media",
+   "note": "Novedad gestionada; espera nuevo intento"
+  },
+  {
+   "carrier": "",
+   "raw_status": "PREPARADO PARA TRANSPORTADORA",
+   "norm_key": "PREPARADO PARA TRANSPORTADORA",
+   "base_state": "pre_despacho",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "",
+   "raw_status": "INDEMNIZADA POR DROPI",
+   "norm_key": "INDEMNIZADA POR DROPI",
+   "base_state": "perdido",
+   "subtype": "indemnizacion_pagada",
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "",
+   "raw_status": "DEVOLUCION EN TRANSITO",
+   "norm_key": "DEVOLUCION EN TRANSITO",
+   "base_state": "devolucion",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "",
+   "raw_status": "ENTREGADO A TRANSPORTADORA",
+   "norm_key": "ENTREGADO A TRANSPORTADORA",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "",
+   "raw_status": "EN BODEGA DROPI",
+   "norm_key": "EN BODEGA DROPI",
+   "base_state": "sin_clasificar",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "baja",
+   "note": "Verificar: alistamiento vs devolución recibida"
+  },
+  {
+   "carrier": "",
+   "raw_status": "RECOGIDO POR DROPI",
+   "norm_key": "RECOGIDO POR DROPI",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "",
+   "raw_status": "RECIBIDO PAU",
+   "norm_key": "RECIBIDO PAU",
+   "base_state": "sin_clasificar",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "baja",
+   "note": "Verificar significado"
+  },
+  {
+   "carrier": "",
+   "raw_status": "RECIBIDO POR DROPI",
+   "norm_key": "RECIBIDO POR DROPI",
+   "base_state": "sin_clasificar",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "baja",
+   "note": "Verificar: puede ser devolución recibida"
+  },
+  {
+   "carrier": "",
+   "raw_status": "FINALIZADO POR RETENCION",
+   "norm_key": "FINALIZADO POR RETENCION",
+   "base_state": "sin_clasificar",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "baja",
+   "note": "Verificar significado"
+  },
+  {
+   "carrier": "",
+   "raw_status": "PROCESO FINALIZADO",
+   "norm_key": "PROCESO FINALIZADO",
+   "base_state": "sin_clasificar",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "baja",
+   "note": "Verificar resultado final"
+  },
+  {
+   "carrier": "Servientrega",
+   "raw_status": "INGRESO AL CENTRO LOGISTICO",
+   "norm_key": "INGRESO AL CENTRO LOGISTICO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Servientrega",
+   "raw_status": "EN ZONA DE DISTRIBUCION",
+   "norm_key": "EN ZONA DE DISTRIBUCION",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Servientrega",
+   "raw_status": "ENTREGA VERIFICADA",
+   "norm_key": "ENTREGA VERIFICADA",
+   "base_state": "entregado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Servientrega",
+   "raw_status": "SALIO A CIUDAD DESTINO",
+   "norm_key": "SALIO A CIUDAD DESTINO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Servientrega",
+   "raw_status": "REPORTADO ENTREGADO",
+   "norm_key": "REPORTADO ENTREGADO",
+   "base_state": "entregado",
+   "subtype": "revisar",
+   "is_final": true,
+   "confidence": "media",
+   "note": "Reportado; no verificado"
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "SIN MOVIMIENTOS",
+   "norm_key": "SIN MOVIMIENTOS",
+   "base_state": "en_ruta",
+   "subtype": "sin_movimiento",
+   "is_final": false,
+   "confidence": "alta",
+   "note": "Activa marca estancado"
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "GENERADA",
+   "norm_key": "GENERADA",
+   "base_state": "pre_despacho",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "PRODUCIDA",
+   "norm_key": "PRODUCIDA",
+   "base_state": "pre_despacho",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "ANULADA",
+   "norm_key": "ANULADA",
+   "base_state": "anulado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "DESPACHADA",
+   "norm_key": "DESPACHADA",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "EN BODEGA DESTINO",
+   "norm_key": "EN BODEGA DESTINO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "EN REPARTO",
+   "norm_key": "EN REPARTO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "ENTREGADA",
+   "norm_key": "ENTREGADA",
+   "base_state": "entregado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "NOVEDAD",
+   "norm_key": "NOVEDAD",
+   "base_state": "novedad",
+   "subtype": "generica",
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "NO TRANSMITIDA",
+   "norm_key": "NO TRANSMITIDA",
+   "base_state": "pre_despacho",
+   "subtype": "error",
+   "is_final": false,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "EN PROCESO DE INDEMNIZACION",
+   "norm_key": "EN PROCESO DE INDEMNIZACION",
+   "base_state": "perdido",
+   "subtype": "indemnizacion_proceso",
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "INDEMNIZADA",
+   "norm_key": "INDEMNIZADA",
+   "base_state": "perdido",
+   "subtype": "indemnizacion_pagada",
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "DEVOLUCION",
+   "norm_key": "DEVOLUCION",
+   "base_state": "devolucion",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "ENTREGADA DIGITALIZADA",
+   "norm_key": "ENTREGADA DIGITALIZADA",
+   "base_state": "entregado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "EN TRANSITO",
+   "norm_key": "EN TRANSITO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "DESPACHADA DE TRANSITO",
+   "norm_key": "DESPACHADA DE TRANSITO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "EN ESPERA DE RX",
+   "norm_key": "EN ESPERA DE RX",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "media",
+   "note": "Reexpedición"
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "EN REEXPEDICION",
+   "norm_key": "EN REEXPEDICION",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "EN ESPERA DE RUTA DOMESTICA",
+   "norm_key": "EN ESPERA DE RUTA DOMESTICA",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "EN ESPERA DE CITA",
+   "norm_key": "EN ESPERA DE CITA",
+   "base_state": "novedad",
+   "subtype": "cliente",
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "CITA PROGRAMADA",
+   "norm_key": "CITA PROGRAMADA",
+   "base_state": "en_ruta",
+   "subtype": "novedad_resuelta",
+   "is_final": false,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "SOLUCIONADA EN MALLA",
+   "norm_key": "SOLUCIONADA EN MALLA",
+   "base_state": "en_ruta",
+   "subtype": "novedad_resuelta",
+   "is_final": false,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "ORIGEN DOMESTICO EN ESPERA DE DESPACHO NACIONAL",
+   "norm_key": "ORIGEN DOMESTICO EN ESPERA DE DESPACHO NACIONAL",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "MERCANCIA RECOGIDA",
+   "norm_key": "MERCANCIA RECOGIDA",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "STAND BY",
+   "norm_key": "STAND BY",
+   "base_state": "en_ruta",
+   "subtype": "sin_movimiento",
+   "is_final": false,
+   "confidence": "media",
+   "note": "Activa marca estancado"
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "DESTRUCCION - SALVAMENTO - DONACION",
+   "norm_key": "DESTRUCCION - SALVAMENTO - DONACION",
+   "base_state": "perdido",
+   "subtype": "disposicion_final",
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "REZAGO",
+   "norm_key": "REZAGO",
+   "base_state": "perdido",
+   "subtype": "sin_movimiento",
+   "is_final": false,
+   "confidence": "media",
+   "note": "Activa marca estancado"
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "DEVOLUCION PARCIAL",
+   "norm_key": "DEVOLUCION PARCIAL",
+   "base_state": "devolucion",
+   "subtype": "revisar",
+   "is_final": false,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "REDIRECCIONADO",
+   "norm_key": "REDIRECCIONADO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "ENTREGADA CON OBSERVACION",
+   "norm_key": "ENTREGADA CON OBSERVACION",
+   "base_state": "entregado",
+   "subtype": "revisar",
+   "is_final": true,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "Envia",
+   "raw_status": "DEVUELTA",
+   "norm_key": "DEVUELTA",
+   "base_state": "devolucion",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Coordinadora",
+   "raw_status": "GUIA NO EXISTE",
+   "norm_key": "GUIA NO EXISTE",
+   "base_state": "sin_clasificar",
+   "subtype": "error",
+   "is_final": false,
+   "confidence": "baja",
+   "note": "Error de guía"
+  },
+  {
+   "carrier": "Coordinadora",
+   "raw_status": "A RECIBIR POR COORDINADORA",
+   "norm_key": "A RECIBIR POR COORDINADORA",
+   "base_state": "pre_despacho",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Coordinadora",
+   "raw_status": "EN TERMINAL ORIGEN",
+   "norm_key": "EN TERMINAL ORIGEN",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Coordinadora",
+   "raw_status": "EN TRANSPORTE",
+   "norm_key": "EN TRANSPORTE",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Coordinadora",
+   "raw_status": "EN TERMINAL DESTINO",
+   "norm_key": "EN TERMINAL DESTINO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Coordinadora",
+   "raw_status": "EN REPARTO",
+   "norm_key": "EN REPARTO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Coordinadora",
+   "raw_status": "ENTREGADA",
+   "norm_key": "ENTREGADA",
+   "base_state": "entregado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Coordinadora",
+   "raw_status": "CERRADO POR INCIDENCIA, VER CAUSA",
+   "norm_key": "CERRADO POR INCIDENCIA, VER CAUSA",
+   "base_state": "novedad",
+   "subtype": "incidencia",
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Coordinadora",
+   "raw_status": "EN PUNTO DROOP",
+   "norm_key": "EN PUNTO DROOP",
+   "base_state": "en_oficina",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "ENVÍO ADMITIDO",
+   "norm_key": "ENVIO ADMITIDO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "ENVO ADMITIDO",
+   "norm_key": "ENVO ADMITIDO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": "Alias codificación rota"
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "ADMITIDA",
+   "norm_key": "ADMITIDA",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "INGRESADO A BODEGA",
+   "norm_key": "INGRESADO A BODEGA",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "CENTRO ACOPIO",
+   "norm_key": "CENTRO ACOPIO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "VIAJANDO EN RUTA NACIONAL",
+   "norm_key": "VIAJANDO EN RUTA NACIONAL",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "VIAJANDO EN RUTA REGIONAL",
+   "norm_key": "VIAJANDO EN RUTA REGIONAL",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "TRANSITO NACIONAL",
+   "norm_key": "TRANSITO NACIONAL",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "TRANSITO REGIONAL",
+   "norm_key": "TRANSITO REGIONAL",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "TRANSITO URBANO",
+   "norm_key": "TRANSITO URBANO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "DESPACHADO PARA BODEGA",
+   "norm_key": "DESPACHADO PARA BODEGA",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "EN DISTRIBUCIÓN URBANA",
+   "norm_key": "EN DISTRIBUCION URBANA",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "EN DISTRIBUCIN URBANA",
+   "norm_key": "EN DISTRIBUCIN URBANA",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": "Alias codificación rota"
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "EN DISTRIBUCION URBANA AGENCIA",
+   "norm_key": "EN DISTRIBUCION URBANA AGENCIA",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "DISTRIBUCIÓN",
+   "norm_key": "DISTRIBUCION",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "DISTRIBUCIN",
+   "norm_key": "DISTRIBUCIN",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": "Alias codificación rota"
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "REPARTO",
+   "norm_key": "REPARTO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "REENVIO",
+   "norm_key": "REENVIO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "PARA RECLAMAR EN OFICINA",
+   "norm_key": "PARA RECLAMAR EN OFICINA",
+   "base_state": "en_oficina",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "RECLAME EN OFICINA",
+   "norm_key": "RECLAME EN OFICINA",
+   "base_state": "en_oficina",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "EN CONFIRMACIÓN TELEFÓNICA",
+   "norm_key": "EN CONFIRMACION TELEFONICA",
+   "base_state": "novedad",
+   "subtype": "cliente",
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "EN CONFIRMACIN TELEFNICA",
+   "norm_key": "EN CONFIRMACIN TELEFNICA",
+   "base_state": "novedad",
+   "subtype": "cliente",
+   "is_final": false,
+   "confidence": "alta",
+   "note": "Alias codificación rota"
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "TELEMERCADEO",
+   "norm_key": "TELEMERCADEO",
+   "base_state": "novedad",
+   "subtype": "cliente",
+   "is_final": false,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "PARA NUEVO INTENTO ENTREGA",
+   "norm_key": "PARA NUEVO INTENTO ENTREGA",
+   "base_state": "novedad",
+   "subtype": "cliente",
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "INTENTO DE ENTREGA",
+   "norm_key": "INTENTO DE ENTREGA",
+   "base_state": "novedad",
+   "subtype": "cliente",
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "EN AUDITORIA EN TERRENO",
+   "norm_key": "EN AUDITORIA EN TERRENO",
+   "base_state": "novedad",
+   "subtype": "incidencia",
+   "is_final": false,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "ENTREGA EXITOSA",
+   "norm_key": "ENTREGA EXITOSA",
+   "base_state": "entregado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "ENTREGADA",
+   "norm_key": "ENTREGADA",
+   "base_state": "entregado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "PRUEBA DE ENTREGA DIGITALIZADA",
+   "norm_key": "PRUEBA DE ENTREGA DIGITALIZADA",
+   "base_state": "entregado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "PRUEBA DE ENTREGA ARCHIVADA",
+   "norm_key": "PRUEBA DE ENTREGA ARCHIVADA",
+   "base_state": "entregado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "DIGITALIZADA",
+   "norm_key": "DIGITALIZADA",
+   "base_state": "entregado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "ARCHIVADA",
+   "norm_key": "ARCHIVADA",
+   "base_state": "sin_clasificar",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "baja",
+   "note": "Verificar: archivo de prueba de entrega vs cierre"
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "EN PROCESO DE DEVOLUCIÓN",
+   "norm_key": "EN PROCESO DE DEVOLUCION",
+   "base_state": "devolucion",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "EN PROCESO DE DEVOLUCIN",
+   "norm_key": "EN PROCESO DE DEVOLUCIN",
+   "base_state": "devolucion",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": "Alias codificación rota"
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "PARA DEVOLVER AL REMITENTE",
+   "norm_key": "PARA DEVOLVER AL REMITENTE",
+   "base_state": "devolucion",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "DEVOLUCIÓN POR CONFIRMACIÓN DEL CLIENTE",
+   "norm_key": "DEVOLUCION POR CONFIRMACION DEL CLIENTE",
+   "base_state": "devolucion",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "DEVOLUCIÓN RATIFICADA",
+   "norm_key": "DEVOLUCION RATIFICADA",
+   "base_state": "devolucion",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "DEVOLUCIN RATIFICADA",
+   "norm_key": "DEVOLUCIN RATIFICADA",
+   "base_state": "devolucion",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": "Alias codificación rota"
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "DEVUELTO AL REMITENTE",
+   "norm_key": "DEVUELTO AL REMITENTE",
+   "base_state": "devolucion",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "EN INVESTIGACIÓN",
+   "norm_key": "EN INVESTIGACION",
+   "base_state": "perdido",
+   "subtype": "investigacion",
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "NO LLEGO EL ENVÍO FÍSICO",
+   "norm_key": "NO LLEGO EL ENVIO FISICO",
+   "base_state": "perdido",
+   "subtype": "investigacion",
+   "is_final": false,
+   "confidence": "media",
+   "note": "Paquete nunca recibido por la transportadora"
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "NO LLEGO EL ENVO FSICO",
+   "norm_key": "NO LLEGO EL ENVO FSICO",
+   "base_state": "perdido",
+   "subtype": "investigacion",
+   "is_final": false,
+   "confidence": "media",
+   "note": "Alias codificación rota"
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "INCAUTADO POR AUTORIDADES",
+   "norm_key": "INCAUTADO POR AUTORIDADES",
+   "base_state": "perdido",
+   "subtype": "retenido",
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "INCAUTADO",
+   "norm_key": "INCAUTADO",
+   "base_state": "perdido",
+   "subtype": "retenido",
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "DISPOSICIÓN FINAL",
+   "norm_key": "DISPOSICION FINAL",
+   "base_state": "perdido",
+   "subtype": "disposicion_final",
+   "is_final": true,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "DISPOSICIN FINAL",
+   "norm_key": "DISPOSICIN FINAL",
+   "base_state": "perdido",
+   "subtype": "disposicion_final",
+   "is_final": true,
+   "confidence": "media",
+   "note": "Alias codificación rota"
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "PARA BODEGA FINAL/CUSTODIA",
+   "norm_key": "PARA BODEGA FINAL/CUSTODIA",
+   "base_state": "perdido",
+   "subtype": "custodia",
+   "is_final": false,
+   "confidence": "media",
+   "note": "Verificar si aplica reclamo"
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "EN BODEGA FINAL/CUSTODIA",
+   "norm_key": "EN BODEGA FINAL/CUSTODIA",
+   "base_state": "perdido",
+   "subtype": "custodia",
+   "is_final": false,
+   "confidence": "media",
+   "note": "Verificar si aplica reclamo"
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "DOCUMENTO ANULADA",
+   "norm_key": "DOCUMENTO ANULADA",
+   "base_state": "anulado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "ANULADA",
+   "norm_key": "ANULADA",
+   "base_state": "anulado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "FACTURADO",
+   "norm_key": "FACTURADO",
+   "base_state": "sin_clasificar",
+   "subtype": "administrativo",
+   "is_final": false,
+   "confidence": "baja",
+   "note": "Estado administrativo"
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "NOTA CRÉDITO",
+   "norm_key": "NOTA CREDITO",
+   "base_state": "sin_clasificar",
+   "subtype": "administrativo",
+   "is_final": false,
+   "confidence": "baja",
+   "note": "Estado administrativo"
+  },
+  {
+   "carrier": "Interrapidisimo",
+   "raw_status": "NOTA CRDITO",
+   "norm_key": "NOTA CRDITO",
+   "base_state": "sin_clasificar",
+   "subtype": "administrativo",
+   "is_final": false,
+   "confidence": "baja",
+   "note": "Alias codificación rota"
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "EN PROCESO",
+   "norm_key": "EN PROCESO",
+   "base_state": "pre_despacho",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "CARGADO EN BASE",
+   "norm_key": "CARGADO EN BASE",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "BODEGA",
+   "norm_key": "BODEGA",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "RECEPCION BODEGA",
+   "norm_key": "RECEPCION BODEGA",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "ASIGNADO A ZONA",
+   "norm_key": "ASIGNADO A ZONA",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "BODEGA DESTINO",
+   "norm_key": "BODEGA DESTINO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "TRANSPORTE NACIONAL",
+   "norm_key": "TRANSPORTE NACIONAL",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "ASIGNADO A COURIER",
+   "norm_key": "ASIGNADO A COURIER",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "ASIGNADO A SUCURSAL DESTINO",
+   "norm_key": "ASIGNADO A SUCURSAL DESTINO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "ENTREGA",
+   "norm_key": "ENTREGA",
+   "base_state": "entregado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "DESPACHO EFECTIVO",
+   "norm_key": "DESPACHO EFECTIVO",
+   "base_state": "entregado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "DESPACHO EFECTIVO DIGITALIZADA",
+   "norm_key": "DESPACHO EFECTIVO DIGITALIZADA",
+   "base_state": "entregado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "ENTREGA DIGITALIZADA",
+   "norm_key": "ENTREGA DIGITALIZADA",
+   "base_state": "entregado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "DESPACHO EFECTIVO AL REMITENTE",
+   "norm_key": "DESPACHO EFECTIVO AL REMITENTE",
+   "base_state": "devolucion",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": "Entregado de vuelta al remitente"
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "NOVEDAD",
+   "norm_key": "NOVEDAD",
+   "base_state": "novedad",
+   "subtype": "generica",
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "NOVEDAD EN AEROPUERTO",
+   "norm_key": "NOVEDAD EN AEROPUERTO",
+   "base_state": "novedad",
+   "subtype": "externo",
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "PROBLEMAS DE ORDEN PUBLICO",
+   "norm_key": "PROBLEMAS DE ORDEN PUBLICO",
+   "base_state": "novedad",
+   "subtype": "externo",
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "CIERRE DE VIAS PUBLICAS",
+   "norm_key": "CIERRE DE VIAS PUBLICAS",
+   "base_state": "novedad",
+   "subtype": "externo",
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "CONDICIONES CLIMATOLOGICAS ADVERSAS",
+   "norm_key": "CONDICIONES CLIMATOLOGICAS ADVERSAS",
+   "base_state": "novedad",
+   "subtype": "externo",
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "NO SE CUBRE LA ZONA",
+   "norm_key": "NO SE CUBRE LA ZONA",
+   "base_state": "novedad",
+   "subtype": "direccion_zona",
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "MAL ZONIFICADO",
+   "norm_key": "MAL ZONIFICADO",
+   "base_state": "novedad",
+   "subtype": "direccion_zona",
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "CERRADO O NO HAY QUIEN RECIBA",
+   "norm_key": "CERRADO O NO HAY QUIEN RECIBA",
+   "base_state": "novedad",
+   "subtype": "cliente",
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "GUIA SIN SOBRE",
+   "norm_key": "GUIA SIN SOBRE",
+   "base_state": "sin_clasificar",
+   "subtype": "error",
+   "is_final": false,
+   "confidence": "baja",
+   "note": "Verificar significado"
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "DEVOLUCION",
+   "norm_key": "DEVOLUCION",
+   "base_state": "devolucion",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "DEV OTROS",
+   "norm_key": "DEV OTROS",
+   "base_state": "devolucion",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "DEV CERRADO CUARENTENA",
+   "norm_key": "DEV CERRADO CUARENTENA",
+   "base_state": "devolucion",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "COMPENSACIÓN (HURTO, PERDIDA, AVERIA)",
+   "norm_key": "COMPENSACION (HURTO, PERDIDA, AVERIA)",
+   "base_state": "perdido",
+   "subtype": "siniestro",
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Domina",
+   "raw_status": "FISICO NO RECIBIDO",
+   "norm_key": "FISICO NO RECIBIDO",
+   "base_state": "perdido",
+   "subtype": "investigacion",
+   "is_final": false,
+   "confidence": "media",
+   "note": "Paquete nunca recibido por la transportadora"
+  },
+  {
+   "carrier": "Veloces",
+   "raw_status": "RECOLECCION",
+   "norm_key": "RECOLECCION",
+   "base_state": "pre_despacho",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Veloces",
+   "raw_status": "RECOGIDO",
+   "norm_key": "RECOGIDO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Veloces",
+   "raw_status": "EN BODEGA ORIGEN",
+   "norm_key": "EN BODEGA ORIGEN",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Veloces",
+   "raw_status": "EN RUTA",
+   "norm_key": "EN RUTA",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Veloces",
+   "raw_status": "EN CAMINO",
+   "norm_key": "EN CAMINO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Veloces",
+   "raw_status": "EN TRANSITO",
+   "norm_key": "EN TRANSITO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Veloces",
+   "raw_status": "BODEGA DESTINO",
+   "norm_key": "BODEGA DESTINO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Veloces",
+   "raw_status": "RECIBIDO PUNTO DE VENTA",
+   "norm_key": "RECIBIDO PUNTO DE VENTA",
+   "base_state": "en_oficina",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "media",
+   "note": "Verificar si es para recoger por el cliente"
+  },
+  {
+   "carrier": "Veloces",
+   "raw_status": "ENTREGADO",
+   "norm_key": "ENTREGADO",
+   "base_state": "entregado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Veloces",
+   "raw_status": "NOVEDAD",
+   "norm_key": "NOVEDAD",
+   "base_state": "novedad",
+   "subtype": "generica",
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Veloces",
+   "raw_status": "CANCELADO",
+   "norm_key": "CANCELADO",
+   "base_state": "anulado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Veloces",
+   "raw_status": "DEVOLUCION",
+   "norm_key": "DEVOLUCION",
+   "base_state": "devolucion",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Veloces",
+   "raw_status": "EN PROCESO DE DEVOLUCION",
+   "norm_key": "EN PROCESO DE DEVOLUCION",
+   "base_state": "devolucion",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Veloces",
+   "raw_status": "TRANSITO A DEVOLUCION PROVEEDOR",
+   "norm_key": "TRANSITO A DEVOLUCION PROVEEDOR",
+   "base_state": "devolucion",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Veloces",
+   "raw_status": "NOVEDAD DEVOLUCION",
+   "norm_key": "NOVEDAD DEVOLUCION",
+   "base_state": "devolucion",
+   "subtype": "revisar",
+   "is_final": false,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "Veloces",
+   "raw_status": "DEVOLUCION EN BODEGA",
+   "norm_key": "DEVOLUCION EN BODEGA",
+   "base_state": "devolucion",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Veloces",
+   "raw_status": "DEVOLUCION EN RUTA",
+   "norm_key": "DEVOLUCION EN RUTA",
+   "base_state": "devolucion",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Veloces",
+   "raw_status": "SINIESTRO",
+   "norm_key": "SINIESTRO",
+   "base_state": "perdido",
+   "subtype": "siniestro",
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "Veloces",
+   "raw_status": "INCAUTADO",
+   "norm_key": "INCAUTADO",
+   "base_state": "perdido",
+   "subtype": "retenido",
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "SUPPLI-EXPRESS-ESM",
+   "raw_status": "GUIA GENERADA",
+   "norm_key": "GUIA GENERADA",
+   "base_state": "pre_despacho",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "SUPPLI-EXPRESS-ESM",
+   "raw_status": "AGENDADO",
+   "norm_key": "AGENDADO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "SUPPLI-EXPRESS-ESM",
+   "raw_status": "EN ALISTAMIENTO EN OFICINA DE ORIGEN",
+   "norm_key": "EN ALISTAMIENTO EN OFICINA DE ORIGEN",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "SUPPLI-EXPRESS-ESM",
+   "raw_status": "EN TRANSITO A CIUDAD DESTINO",
+   "norm_key": "EN TRANSITO A CIUDAD DESTINO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "SUPPLI-EXPRESS-ESM",
+   "raw_status": "LLEGO A OFICINA DE DESTINO",
+   "norm_key": "LLEGO A OFICINA DE DESTINO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "media",
+   "note": "Verificar si es oficina para recoger (en_oficina)"
+  },
+  {
+   "carrier": "SUPPLI-EXPRESS-ESM",
+   "raw_status": "EN DISTRIBUCION",
+   "norm_key": "EN DISTRIBUCION",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "SUPPLI-EXPRESS-ESM",
+   "raw_status": "REAGENDADO",
+   "norm_key": "REAGENDADO",
+   "base_state": "novedad",
+   "subtype": "cliente",
+   "is_final": false,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "SUPPLI-EXPRESS-ESM",
+   "raw_status": "NO ENTREGADO",
+   "norm_key": "NO ENTREGADO",
+   "base_state": "novedad",
+   "subtype": "generica",
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "SUPPLI-EXPRESS-ESM",
+   "raw_status": "ENTREGADO",
+   "norm_key": "ENTREGADO",
+   "base_state": "entregado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "SUPPLI-EXPRESS-ESM",
+   "raw_status": "CASO CERRADO",
+   "norm_key": "CASO CERRADO",
+   "base_state": "sin_clasificar",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "baja",
+   "note": "Verificar resultado"
+  },
+  {
+   "carrier": "SUPPLI-EXPRESS-ESM",
+   "raw_status": "ANULADA",
+   "norm_key": "ANULADA",
+   "base_state": "anulado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "SUPPLI-EXPRESS-ESM",
+   "raw_status": "DEVUELTA A REMITENTE",
+   "norm_key": "DEVUELTA A REMITENTE",
+   "base_state": "devolucion",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "DIGITADA",
+   "norm_key": "DIGITADA",
+   "base_state": "pre_despacho",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "MERCANCIA RECOGIDA",
+   "norm_key": "MERCANCIA RECOGIDA",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "EN RECIBO",
+   "norm_key": "EN RECIBO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "CARGADA",
+   "norm_key": "CARGADA",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "EN DESPACHO",
+   "norm_key": "EN DESPACHO",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "EN TRASLADO NACIONAL",
+   "norm_key": "EN TRASLADO NACIONAL",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "EN DISTRIBUCION",
+   "norm_key": "EN DISTRIBUCION",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "ENTREGADA A CONEXIONES",
+   "norm_key": "ENTREGADA A CONEXIONES",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "EN CONTINUACION",
+   "norm_key": "EN CONTINUACION",
+   "base_state": "en_ruta",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "EN AEROLINEA DE MIAMI",
+   "norm_key": "EN AEROLINEA DE MIAMI",
+   "base_state": "en_ruta",
+   "subtype": "importacion",
+   "is_final": false,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "EN AEROLINEA DE COLOMBIA",
+   "norm_key": "EN AEROLINEA DE COLOMBIA",
+   "base_state": "en_ruta",
+   "subtype": "importacion",
+   "is_final": false,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "EN PROCESO DE INSPECCION ADUANERA",
+   "norm_key": "EN PROCESO DE INSPECCION ADUANERA",
+   "base_state": "en_ruta",
+   "subtype": "importacion",
+   "is_final": false,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "MERCANCIA NACIONALIZADA",
+   "norm_key": "MERCANCIA NACIONALIZADA",
+   "base_state": "en_ruta",
+   "subtype": "importacion",
+   "is_final": false,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "ENTREGADA",
+   "norm_key": "ENTREGADA",
+   "base_state": "entregado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "ENTREGADA CON BOOMERANG",
+   "norm_key": "ENTREGADA CON BOOMERANG",
+   "base_state": "entregado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "media",
+   "note": "Boomerang = retorno de documentos firmados"
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "RELACIONADA PARA DEVOLVER BOOMERANG",
+   "norm_key": "RELACIONADA PARA DEVOLVER BOOMERANG",
+   "base_state": "sin_clasificar",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "baja",
+   "note": "Verificar: boomerang es documentos; no devolución del pedido"
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "EN TRASLADO NACIONAL CON BOOMERANG",
+   "norm_key": "EN TRASLADO NACIONAL CON BOOMERANG",
+   "base_state": "sin_clasificar",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "baja",
+   "note": "Verificar boomerang"
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "EN BODEGA ORIGEN CON BOOMERANG",
+   "norm_key": "EN BODEGA ORIGEN CON BOOMERANG",
+   "base_state": "sin_clasificar",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "baja",
+   "note": "Verificar boomerang"
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "EN DISTRIBUCION CON BOOMERANG",
+   "norm_key": "EN DISTRIBUCION CON BOOMERANG",
+   "base_state": "sin_clasificar",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "baja",
+   "note": "Verificar boomerang"
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "ENTREGADA PARCIALMENTE",
+   "norm_key": "ENTREGADA PARCIALMENTE",
+   "base_state": "entregado",
+   "subtype": "revisar",
+   "is_final": true,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "CUMPLIDO CON DEVOLUCION PARCIAL",
+   "norm_key": "CUMPLIDO CON DEVOLUCION PARCIAL",
+   "base_state": "entregado",
+   "subtype": "revisar",
+   "is_final": true,
+   "confidence": "media",
+   "note": null
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "EN DEVOLUCIÓN",
+   "norm_key": "EN DEVOLUCION",
+   "base_state": "devolucion",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "MERCANCÍA EN PROCESO DE INDEMNIZACIÓN",
+   "norm_key": "MERCANCIA EN PROCESO DE INDEMNIZACION",
+   "base_state": "perdido",
+   "subtype": "indemnizacion_proceso",
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "INDEMNIZACIÓN PAGADA",
+   "norm_key": "INDEMNIZACION PAGADA",
+   "base_state": "perdido",
+   "subtype": "indemnizacion_pagada",
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "INDEMNIZACIÓN NEGADA",
+   "norm_key": "INDEMNIZACION NEGADA",
+   "base_state": "perdido",
+   "subtype": "indemnizacion_negada",
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "MERCANCÍA RETENIDA POR LA DIAN",
+   "norm_key": "MERCANCIA RETENIDA POR LA DIAN",
+   "base_state": "perdido",
+   "subtype": "retenido",
+   "is_final": false,
+   "confidence": "alta",
+   "note": null
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "REEMPLAZADA",
+   "norm_key": "REEMPLAZADA",
+   "base_state": "sin_clasificar",
+   "subtype": null,
+   "is_final": false,
+   "confidence": "baja",
+   "note": "Verificar significado"
+  },
+  {
+   "carrier": "TCC",
+   "raw_status": "ANULADA",
+   "norm_key": "ANULADA",
+   "base_state": "anulado",
+   "subtype": null,
+   "is_final": true,
+   "confidence": "alta",
+   "note": null
+  }
+ ],
+ "nota": "207 estados en list_statuses; 'DISTRIBUCIÓN' y 'DISTRIBUCION' (Interrapidisimo) colapsan en la misma llave normalizada."
+}

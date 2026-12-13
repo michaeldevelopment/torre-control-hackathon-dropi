@@ -1,0 +1,893 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Torre de control de entregas</title>
+<meta name="claude:search" content="Torre de control de entregas para tiendas de dropshipping en Dropi. Normaliza los estados de las transportadoras, guarda la línea de tiempo de cada pedido y marca los pedidos estancados o en riesgo. Pestañas de hoy, novedades, en oficina, en ruta, todos los pedidos y reglas, con detalle de cada pedido. Tablero operativo de logística, parecido a una torre de control o un panel de seguimiento de envíos.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+    --ground:#f5f6f3;--surface:#fff;--surface-2:#eef0ec;--ink:#1a2220;--muted:#606b67;--line:#dde1dc;--accent:#0e6456;
+    --crit:#ad3220;--crit-soft:#fbeae6;--warn:#8a6508;--warn-soft:#fbf3df;--ok:#2f6a3f;--exc:#fdf8f6;
+    --display:'Archivo','Helvetica Neue',Arial,sans-serif;--body:'Source Sans 3',system-ui,-apple-system,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Consolas,monospace}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--ground:#111715;--surface:#19201e;--surface-2:#222a27;--ink:#e7ece9;--muted:#9aa5a1;--line:#2c3633;--accent:#5ccdb8;--crit:#ff9077;--crit-soft:#35201c;--warn:#e2b45c;--warn-soft:#302714;--ok:#84c993;--exc:#1f1a19}}
+  :root[data-theme="dark"]{color-scheme:dark;--ground:#111715;--surface:#19201e;--surface-2:#222a27;--ink:#e7ece9;--muted:#9aa5a1;--line:#2c3633;--accent:#5ccdb8;--crit:#ff9077;--crit-soft:#35201c;--warn:#e2b45c;--warn-soft:#302714;--ok:#84c993;--exc:#1f1a19}
+  *{box-sizing:border-box;min-width:0}
+  html{scroll-padding-top:72px}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;overflow-x:clip}
+  [hidden]{display:none!important}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+
+<style>
+  #ribbon{background:var(--warn-soft);color:var(--warn);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;text-align:center;padding:10px 16px}
+  .wrap{max-width:1260px;margin:0 auto;padding-inline:16px;padding-block:0 56px}
+  .label{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--muted)}
+  header{padding-block:32px 22px}
+  header .eyebrow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin-bottom:16px}
+  h1{font-family:var(--display);font-size:clamp(20px,2.4vw,25px);font-weight:600;line-height:1.3;margin:0;max-width:40ch;text-wrap:balance}
+  h1 b{font-weight:700;color:var(--accent)}
+  header .meta{margin:14px 0 0;color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+  button{font:inherit;cursor:pointer;border-radius:2px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+  button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  button[disabled]{opacity:.55;cursor:default}
+  .mini{font-family:var(--mono);font-size:12px;padding:7px 11px;color:var(--accent);border-color:var(--accent);min-height:36px}
+</style>
+<div id="ribbon" hidden></div>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">
+      <span class="label">Torre de control de entregas</span>
+      <span class="label" id="sello"></span>
+    </div>
+    <h1 id="reporte">Cargando…</h1>
+    <p class="meta"><span id="meta"></span><span id="sync-info"></span>
+      <button class="mini" id="btn-sync" type="button" hidden>Sincronizar ahora</button></p>
+  </header>
+
+<style>
+  nav.tabs{position:sticky;top:0;z-index:5;background:var(--ground);display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:thin}
+  nav.tabs a{flex:none;padding:12px 14px;text-decoration:none;color:var(--muted);font-family:var(--display);font-weight:600;font-size:14px;border-bottom:2px solid transparent;white-space:nowrap}
+  nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+  nav.tabs .n{font-family:var(--mono);font-size:11px;margin-left:6px;font-weight:500}
+  nav.tabs .n.alerta{color:var(--crit)}
+</style>
+  <nav class="tabs" id="tabs" aria-label="Vistas">
+    <a href="#hoy" data-v="hoy">Hoy</a>
+    <a href="#novedades" data-v="novedades">Novedades<span class="n" id="n-novedades"></span></a>
+    <a href="#en-oficina" data-v="en-oficina">En oficina<span class="n" id="n-en-oficina"></span></a>
+    <a href="#en-ruta" data-v="en-ruta">En ruta<span class="n" id="n-en-ruta"></span></a>
+    <a href="#pedidos" data-v="pedidos">Todos los pedidos<span class="n" id="n-pedidos"></span></a>
+    <a href="#reglas" data-v="reglas">Reglas</a>
+  </nav>
+
+<style>
+  #banners{margin-top:12px}
+  .banner{border:1px solid var(--line);border-left:3px solid var(--warn);background:var(--surface);border-radius:3px;padding:14px 18px;margin-top:12px;font-size:14px}
+  .banner.error{border-left-color:var(--crit);background:var(--crit-soft)}
+  .banner.fix{border-left-color:var(--accent)}
+  .banner p{margin:6px 0 0}
+  .banner button{margin-top:10px}
+  section.vista{margin-top:28px}
+  section.vista h2{font-family:var(--display);font-size:18px;font-weight:600;margin:0}
+  .hint{color:var(--muted);font-size:13.5px;margin:6px 0 20px;max-width:80ch}
+  .estados{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+  .estados li{background:var(--surface);padding:16px}
+  .estados .v{display:block;font-family:var(--display);font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:6px}
+  .estados .s{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+  .estados li.riesgo .s{color:var(--crit)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:22px 0 8px}
+  .kpis div{border-top:3px solid var(--accent);padding-top:10px}
+  .kpis div.c{border-top-color:var(--crit)}
+  .kpis b{display:block;font-family:var(--display);font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+  .kpis span{color:var(--muted);font-size:13px}
+  h3.sub{font-family:var(--display);font-size:15px;font-weight:600;margin:34px 0 10px}
+</style>
+  <div id="banners"></div>
+
+  <section class="vista" id="v-hoy">
+    <div class="kpis" id="kpis"></div>
+    <h3 class="sub">Pedidos por estado</h3>
+    <ul class="estados" id="estados"></ul>
+    <h3 class="sub">Lo más urgente</h3>
+    <div class="tablewrap"><table><thead><tr><th>Urgencia</th><th>Pedido</th><th>Motivo</th><th>Estado</th><th>Valor</th></tr></thead><tbody id="urgentes"></tbody></table></div>
+  </section>
+
+<style>
+  .tablewrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse}
+  thead th{text-align:left;padding:0 12px 8px;border-bottom:1px solid var(--line);white-space:nowrap;font-family:var(--mono);font-size:11px;font-weight:500;color:var(--muted)}
+  tbody td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody td:first-child{border-left:3px solid transparent;padding-left:10px}
+  tbody tr.exc{background:var(--exc)}
+  tbody tr.exc td:first-child{border-left-color:var(--crit)}
+  tr.fila{cursor:pointer}
+  tr.fila:hover{background:var(--surface-2)}
+  .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .valor{font-family:var(--display);font-weight:600}
+  .estado{font-family:var(--mono);font-size:12px;line-height:1.45}
+  .guia,.sub2{font-family:var(--mono);font-size:11px;color:var(--muted);display:block;margin-top:3px}
+  .vacio{color:var(--muted);padding:22px 12px;font-size:14px}
+  .pill{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:500;padding:3px 8px;border-radius:2px;white-space:nowrap;border:1px solid transparent;background:var(--surface-2);color:var(--muted)}
+  .pill.s3,.pill.b-novedad,.pill.b-perdido{background:var(--crit-soft);color:var(--crit);border-color:var(--crit)}
+  .pill.s2,.pill.b-en_oficina,.pill.b-sin_clasificar{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+  .pill.b-en_ruta{color:var(--accent);border-color:var(--accent);background:var(--surface)}
+  .pill.b-entregado{color:var(--ok);border-color:var(--ok);background:var(--surface)}
+  .marcas{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .marca{font-family:var(--mono);font-size:10.5px;color:var(--crit);border:1px solid var(--crit);border-radius:2px;padding:1px 6px}
+  .marca.est{color:var(--warn);border-color:var(--warn)}
+  .tag{font-size:12px;border:1px solid var(--line);border-radius:2px;padding:2px 7px;white-space:nowrap;background:var(--surface)}
+  .nombre{display:block;font-weight:600;margin-bottom:4px}
+  .dev .barra,.bar{display:block;width:100px;max-width:100%;height:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+  .dev .barra i,.bar i{display:block;height:100%;background:var(--muted)}
+  .dev .cifra{display:block;font-family:var(--mono);font-size:11.5px;margin-top:4px}
+  .dev.alto .barra i{background:var(--warn)}.dev.alto .cifra{color:var(--warn)}
+  .dev.critico .barra i,.bar.sobre i{background:var(--crit)}.dev.critico .cifra{color:var(--crit)}
+  .accion{max-width:38ch;font-size:14px}
+  .toggle{font-family:var(--mono);font-size:11px;padding:5px 9px;color:var(--accent);border-color:var(--accent);margin-top:8px}
+  tr.msg td{padding:0 12px 14px;border-bottom:1px solid var(--line)}
+  .msgbox{background:var(--surface-2);border:1px solid var(--line);border-radius:3px;padding:12px 14px;max-width:68ch}
+  .msgbox p{margin:6px 0 0;font-size:14px}
+  .copy{margin-top:10px;padding:6px 11px;font-size:13px}
+  .modulo{border:1px dashed var(--line);border-radius:3px;padding:16px 18px;margin-top:30px;color:var(--muted);font-size:14px;background:var(--surface)}
+  .modulo b{color:var(--ink);font-family:var(--display);font-weight:600}
+  .modulo.activo{border-style:solid;color:var(--ink)}
+  .filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:16px}
+  .filtros label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+  .filtros select,.filtros input[type=search]{font:inherit;font-size:15px;padding:7px 9px;border:1px solid var(--line);border-radius:2px;background:var(--surface);color:var(--ink);min-height:38px}
+  .filtros .check{flex-direction:row;align-items:center;gap:6px;font-size:13px}
+  @media (max-width:720px){
+    thead{display:none}
+    table,tbody,tbody tr,tbody td{display:block}
+    tbody tr{background:var(--surface);border:1px solid var(--line);border-left:3px solid transparent;border-radius:3px;margin-bottom:10px;padding:6px 12px 10px}
+    tbody tr.exc{border-left-color:var(--crit)}
+    tbody td{border:0;padding:6px 0}
+    tbody td:first-child{border-left:0;padding-left:0}
+    tbody td::before{content:attr(data-label);display:block;font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:3px}
+    tr.msg{border:0!important;margin-top:-6px;padding:0!important}
+    tr.msg td::before{content:none}
+  }
+</style>
+  <section class="vista" id="v-novedades" hidden>
+    <h2>Cola de novedades</h2>
+    <p class="hint">Ordenada por plata en riesgo por día: valor ÷ días que faltan para que venza el plazo de la novedad. La causa sale del estado normalizado; el estado original de la transportadora queda debajo.</p>
+    <div class="tablewrap"><table><thead><tr><th>Plazo</th><th>Valor</th><th>Ciudad</th><th>Comprador</th><th>Causa</th><th>Estado transportadora</th><th>Acción en Dropi</th></tr></thead><tbody id="t-novedades"></tbody></table></div>
+    <section class="modulo" data-modulo="B"><b>Auditor de novedades</b> — próximamente. Patrones de novedades por transportadora, oficina y zona.</section>
+  </section>
+
+  <section class="vista" id="v-en-oficina" hidden>
+    <h2>Esperando en oficina</h2>
+    <p class="hint">Pedidos que llegaron a una oficina o punto de la transportadora y esperan que el cliente los recoja. Si no los recoge antes de que venza la custodia, vuelven como devolución.</p>
+    <div class="tablewrap"><table><thead><tr><th>Custodia</th><th>Valor</th><th>Ciudad</th><th>Comprador</th><th>Estado transportadora</th><th>Marcas</th></tr></thead><tbody id="t-en-oficina"></tbody></table></div>
+    <section class="modulo" data-modulo="F"><b>Rescate en oficina</b> — próximamente. Recordatorios al cliente con cuenta regresiva.</section>
+  </section>
+
+  <section class="vista" id="v-en-ruta" hidden>
+    <h2>En ruta</h2>
+    <p class="hint">Pedidos en manos de la transportadora. La barra compara las horas en ruta contra lo normal (p90) de esa misma ruta; si no hay datos suficientes de la ruta, contra la transportadora o el valor por defecto.</p>
+    <div class="tablewrap"><table><thead><tr><th>Tiempo en ruta</th><th>Valor</th><th>Ruta</th><th>Estado transportadora</th><th>Marcas</th></tr></thead><tbody id="t-en-ruta"></tbody></table></div>
+    <section class="modulo" data-modulo="H"><b>Predicción de llegada</b> — próximamente. Fecha estimada de entrega y aviso al cliente el día anterior.</section>
+  </section>
+
+  <section class="vista" id="v-pedidos" hidden>
+    <h2>Todos los pedidos</h2>
+    <p class="hint">Cada pedido con su estado normalizado y, debajo, el estado tal como lo reporta la transportadora. Toca una fila para ver su línea de tiempo.</p>
+    <div class="filtros">
+      <label>Estado<select id="f-base"><option value="">Todos</option></select></label>
+      <label>Transportadora<select id="f-carrier"><option value="">Todas</option></select></label>
+      <label>Marca<select id="f-marca"><option value="">Cualquiera</option><option value="en_riesgo">En riesgo</option><option value="estancado">Estancado</option><option value="ninguna">Sin marcas</option></select></label>
+      <label>Buscar<input type="search" id="f-q" placeholder="Pedido, guía o ciudad"></label>
+      <label class="check"><input type="checkbox" id="f-hist"> Incluir históricos</label>
+    </div>
+    <div class="tablewrap"><table><thead><tr><th>Estado</th><th>Pedido</th><th>Destino</th><th>En el estado</th><th>Marcas</th><th>Valor</th></tr></thead><tbody id="t-pedidos"></tbody></table></div>
+  </section>
+
+  <section class="vista" id="v-reglas" hidden>
+    <h2>Reglas aprendidas</h2>
+    <section class="modulo" data-modulo="I"><b>Reglas de despacho</b> — próximamente. Reglas explicables sacadas del historial de la cuenta, aplicadas a los pedidos pendientes.</section>
+  </section>
+
+<style>
+  details.panel{margin-top:44px;padding-block:20px 4px;border-top:1px solid var(--line)}
+  details.panel>summary{cursor:pointer;color:var(--muted);font-family:var(--mono);font-size:12px}
+  details.panel h3{font-family:var(--display);font-size:15px;font-weight:600;margin:28px 0 10px}
+  .nota{color:var(--muted);font-size:13px;margin:10px 0 0;max-width:70ch}
+  .acciones{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .seg{display:inline-flex;border:1px solid var(--accent);border-radius:2px;overflow:hidden}
+  .seg button{border:0;border-radius:0;padding:7px 12px;font-family:var(--mono);font-size:12px;color:var(--accent);min-height:36px}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+  dl.diag{display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:6px 18px;margin:0}
+  dl.diag dt{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  dl.diag dd{margin:0;font-family:var(--mono);font-size:12px;overflow-wrap:anywhere}
+  .unm{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:3px;padding:12px 14px;margin-top:10px;background:var(--surface)}
+  .unm select{font:inherit;font-size:15px;padding:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+  .maptab td,.maptab th{padding:6px 8px;font-size:12.5px}
+  .maptab td{font-family:var(--mono)}
+  .maptab tr.baja td{color:var(--warn)}
+  footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  @media (max-width:720px){dl.diag{grid-template-columns:1fr;gap:2px 0}dl.diag dd{margin-bottom:8px}}
+</style>
+  <details class="panel" id="conexiones">
+    <summary>Conexiones, sincronización y equivalencias</summary>
+    <h3>Modo</h3>
+    <div class="acciones">
+      <div class="seg" role="group" aria-label="Modo de datos">
+        <button type="button" id="m-sim" aria-pressed="true">Simulado</button>
+        <button type="button" id="m-real" aria-pressed="false">Real (Dropi)</button>
+      </div>
+      <label class="nota" style="margin:0;display:flex;gap:6px;align-items:center"><input type="checkbox" id="demo"> Modo demo: ocultar datos personales</label>
+    </div>
+    <p class="nota" id="modo-nota"></p>
+
+    <h3>Sincronización</h3>
+    <p class="nota">Una tarea programada de Claude sincroniza cada 12 horas (7:41 a. m. y 7:41 p. m., hora Colombia) y guarda cada cambio de estado en la base de datos de esta página. "Sincronizar ahora" corre la misma lógica desde tu navegador.</p>
+    <dl class="diag" id="runs"></dl>
+
+    <h3>Estados sin clasificar</h3>
+    <div id="unmapped"><p class="nota">Ninguno.</p></div>
+
+    <h3>Tabla de equivalencias</h3>
+    <div class="filtros"><label>Buscar estado<input type="search" id="map-q" placeholder="NOVEDAD, Envia, oficina…"></label><label class="check"><input type="checkbox" id="map-baja"> Solo confianza baja</label></div>
+    <div class="tablewrap"><table class="maptab"><thead><tr><th>Transportadora</th><th>Estado original</th><th>Estado base</th><th>Subtipo</th><th>Confianza</th></tr></thead><tbody id="maptab"></tbody></table></div>
+    <p class="nota" id="map-count"></p>
+
+    <h3>Conexión con Dropi</h3>
+    <p class="nota">Para el modo real: conecta Dropi en claude.ai → Configuración → Conectores y autoriza a esta página a usarlo. La página nunca pide usuario ni contraseña.</p>
+    <div class="acciones"><button class="mini" id="permisos" type="button" hidden>Abrir permisos del artifact</button><span class="nota" id="permiso-estado" style="margin:0"></span></div>
+
+    <h3>Diagnóstico</h3>
+    <dl class="diag" id="diaglist"></dl>
+  </details>
+
+  <footer>El sistema recomienda; el último clic lo das tú en Dropi. El MCP de Dropi no permite modificar pedidos y esta página solo lee.</footer>
+</div>
+
+<style>
+  .velo{position:fixed;inset:0;background:rgba(10,15,14,.35);z-index:19}
+  aside#detalle{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--surface);border-left:1px solid var(--line);overflow-y:auto;z-index:20;padding:22px 22px 40px}
+  aside#detalle h2{font-family:var(--display);font-size:20px;margin:6px 0 4px}
+  aside#detalle .cerrar{float:right;min-height:40px;min-width:40px;font-size:20px;line-height:1}
+  .datos{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:16px 0;font-size:14px}
+  .datos dt{color:var(--muted);font-size:12px;font-family:var(--mono)}
+  .datos dd{margin:0}
+  ol.tl{list-style:none;padding:0;margin:8px 0 0 6px;border-left:2px solid var(--line)}
+  ol.tl li{position:relative;padding:0 0 16px 18px}
+  ol.tl li::before{content:'';position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--muted)}
+  ol.tl li.actual::before{border-color:var(--accent);background:var(--accent)}
+  ol.tl .t{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  ol.tl .r{display:block;font-family:var(--mono);font-size:12.5px;margin-top:2px}
+  ol.tl .d{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+  .cmp{background:var(--surface-2);border-radius:3px;padding:10px 12px;font-size:13.5px;margin-top:6px}
+</style>
+<div class="velo" id="velo" hidden></div>
+<aside id="detalle" hidden aria-label="Detalle del pedido" role="dialog"></aside>
+
+<script>
+  // Registro de módulos (B, F, H, I). Cada archivo de modulos/ llama a TorreModulos.registrar(...).
+  window.TorreModulos = { lista: [], registrar(m) { if (m && m.id) this.lista.push(m); } };
+</script>
+<script src="engine.js"></script>
+<script src="modulos/b-auditor.js" onerror="void 0"></script>
+<script src="modulos/f-oficina.js" onerror="void 0"></script>
+<script src="modulos/h-eta.js" onerror="void 0"></script>
+<script src="modulos/i-reglas.js" onerror="void 0"></script>
+<script>
+{
+  const E = window.TorreEngine;
+  const BASES = {
+    pre_despacho: 'Pre-despacho', en_ruta: 'En ruta', en_oficina: 'En oficina', novedad: 'Novedad',
+    entregado: 'Entregado', devolucion: 'Devolución', perdido: 'Perdido', anulado: 'Anulado', sin_clasificar: 'Sin clasificar'
+  };
+  const MOTIVOS = {
+    TIEMPO_SOBRE_P90: 'Más tiempo de lo normal en este estado',
+    ESTADO_SIN_MOVIMIENTO: 'La transportadora reporta sin movimiento',
+    NOVEDAD_SIN_GESTION: 'Novedad sin gestionar',
+    PLAZO_NOVEDAD_POR_VENCER: 'Plazo de la novedad por vencer',
+    OFICINA_POR_VENCER: 'Custodia en oficina por vencer',
+    ESTANCADO_ALTO_VALOR: 'Estancado y de alto valor',
+    RECLAMO_POSIBLE: 'Posible reclamo por pérdida',
+    SIN_CLASIFICAR: 'Estado sin clasificar'
+  };
+  const CAUSAS = { cliente: 'Cliente / ausente', direccion_zona: 'Sin cobertura / zona', externo: 'Externa', incidencia: 'Incidencia', generica: 'Sin causa reportada' };
+  const ACCIONES = {
+    cliente: 'Pedir nuevo intento de entrega en la guía y confirmar la franja horaria con el comprador.',
+    direccion_zona: 'La transportadora no cubre la zona. Preguntar por una dirección alterna; si no hay, cancelar antes de que genere flete de devolución.',
+    externo: 'Causa externa (orden público, clima, vías). Avisarle al comprador y pedir reprogramación cuando se normalice.',
+    incidencia: 'La transportadora cerró por incidencia. Abrir la guía en Dropi, leer la causa y solucionar antes de que venza el plazo.',
+    generica: 'La transportadora no reportó la causa. Abrir la guía en Dropi y leerla antes de escribirle al comprador.'
+  };
+  const MENSAJES = {
+    cliente: 'Hola, el mensajero pasó y no había quien recibiera. ¿Te queda mejor en la mañana o en la tarde? Lo reprogramo para el día que me digas.',
+    direccion_zona: 'Hola, la transportadora no llega hasta tu zona. ¿Tienes una dirección alterna donde te lo podamos dejar, la de un familiar o un negocio cercano?',
+    externo: 'Hola, tu pedido está demorado por una situación en la zona de entrega. Apenas se normalice lo reprogramamos. ¿Sigues interesado?',
+    incidencia: 'Hola, soy de la tienda. La transportadora reportó una novedad con tu pedido. ¿Me confirmas tu dirección y un horario en que te encontremos?',
+    generica: 'Hola, soy de la tienda. La transportadora reportó una novedad con tu pedido y tengo pocos días para resolverla. ¿Me confirmas si sigues interesado y qué horario te queda bien?'
+  };
+  const VISTAS = ['hoy', 'novedades', 'en-oficina', 'en-ruta', 'pedidos', 'reglas'];
+
+  const S = {
+    db: null, mcp: null, servidor: 'dropi', puedeEditar: true, origen: 'cargando',
+    cfg: E.cfgCompleta({}), orders: {}, flags: {}, baselines: {}, unmapped: {}, overrides: {},
+    runUltimo: null, runHist: null, mapping: null, escenario: null, listo: false, vacio: false, sincronizando: false
+  };
+  let demo = false;
+  try { demo = localStorage.getItem('torre-demo') === '1'; } catch (e) {}
+
+  // ---------------------------------------------------------------- utilidades
+  const cop = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const hay = v => v !== null && v !== undefined && v !== '';
+  const plata = v => hay(v) ? cop.format(v) : '—';
+  const fmtH = h => !hay(h) ? '—' : h < 48 ? Math.round(h) + ' h' : (h / 24).toFixed(1).replace('.', ',') + ' días';
+  const fecha = s => { const d = new Date(s); return isNaN(d) ? '—' : d.toLocaleString('es-CO', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); };
+  const $ = id => document.getElementById(id);
+  function enmascara(tipo, v) {
+    if (!demo || !hay(v)) return v;
+    if (tipo === 'tel') { const d = String(v).replace(/\D/g, ''); return d.slice(0, 3) + '•••' + d.slice(-4); }
+    if (tipo === 'nombre') return String(v).charAt(0) + '•••';
+    return '•••';
+  }
+  function banner(clase, titulo, cuerpo, boton) {
+    const el = document.createElement('div');
+    el.className = 'banner' + (clase ? ' ' + clase : '');
+    el.innerHTML = '<span class="label">' + esc(titulo) + '</span>' + (cuerpo ? '<p>' + esc(cuerpo) + '</p>' : '');
+    if (boton) { const b = document.createElement('button'); b.type = 'button'; b.className = 'mini'; b.textContent = boton.t; b.addEventListener('click', boton.f); el.appendChild(b); }
+    $('banners').appendChild(el);
+  }
+
+  // ---------------------------------------------------------------- vista derivada
+  let mapear = null;
+  function rehaceMapper() { mapear = E.crearMapper(S.mapping || { entries: [] }, Object.values(S.overrides)); }
+  // Los tiempos normales se calculan aquí mismo desde la línea de tiempo de los pedidos;
+  // la colección baselines de la base de datos es la copia que leen los módulos.
+  function indiceBaselines() {
+    const ahora = new Date().toISOString();
+    const lista = Object.values(S.orders).map(o => E.recalculaActual(JSON.parse(JSON.stringify(o)), mapear, ahora));
+    const idx = E.calculaBaselines(lista, S.cfg);
+    if (!Object.keys(idx).length && S.baselines.indice && S.baselines.indice.items) return Object.assign({}, S.baselines.indice.items);
+    return idx;
+  }
+  // Las marcas del núcleo (module "core") se calculan en vivo con el mismo motor que usa la
+  // sincronización; de la base de datos solo se toman las marcas que escriban los módulos.
+  function vista() {
+    const ahora = new Date().toISOString();
+    const idx = indiceBaselines();
+    const lista = Object.values(S.orders).map(o => E.recalculaActual(JSON.parse(JSON.stringify(o)), mapear, ahora));
+    const porPedido = {};
+    E.calculaMarcas(lista, idx, S.cfg, ahora).forEach(m => { (porPedido[m.data.order_id] = porPedido[m.data.order_id] || []).push(m.data); });
+    Object.values(S.flags).forEach(f => { if (f.active === true && f.module !== 'core') (porPedido[f.order_id] = porPedido[f.order_id] || []).push(f); });
+    modulos().forEach(m => {
+      if (typeof m.marcas !== 'function') return;
+      try {
+        (m.marcas({ lista, baselines: idx, cfg: S.cfg, engine: E, ahora }) || []).forEach(f => {
+          const mk = Object.assign({ module: m.modulo || m.id, flag: 'en_riesgo', severity: 1, active: true }, f);
+          (porPedido[mk.order_id] = porPedido[mk.order_id] || []).push(mk);
+        });
+      } catch (err) { console.error('Módulo ' + m.id + ' (marcas):', err); }
+    });
+    return lista.map(v => {
+      v._marcas = (porPedido[v.order_id] || []).slice().sort((a, b) => b.severity - a.severity);
+      v._riesgo = v._marcas.some(m => m.flag === 'en_riesgo');
+      v._sev = v._marcas.reduce((m, f) => Math.max(m, f.severity || 0), 0);
+      v._base = E.baselinePara(idx, v, v.current.base_state, S.cfg);
+      return v;
+    });
+  }
+  function marcasDe(oid) { const o = vista().find(x => String(x.order_id) === String(oid)); return o ? o._marcas : []; }
+
+  // ---------------------------------------------------------------- pintado
+  function pillBase(b) { return '<span class="pill b-' + esc(b) + '">' + esc(BASES[b] || b) + '</span>'; }
+  function htmlMarcas(ms) {
+    if (!ms.length) return '';
+    return '<span class="marcas">' + ms.map(m => '<span class="marca' + (m.flag === 'estancado' ? ' est' : '') + '" title="' + esc(m.module) + '">' + esc(MOTIVOS[m.reason_code] || m.reason_code) + '</span>').join('') + '</span>';
+  }
+  function celdaComprador(o) {
+    const n = hay(o.customer_name) ? '<span class="nombre">' + esc(enmascara('nombre', o.customer_name)) + '</span>' : '';
+    const h = o.huella;
+    if (!h || !hay(h.return_probability)) return n + '<span class="dev"><span class="barra"></span><span class="cifra">sin huella</span></span>';
+    const dev = Number(h.return_probability), ent = Number(h.delivery_probability);
+    if (dev === 0 && ent === 0) return n + '<span class="dev"><span class="barra"></span><span class="cifra">sin pedidos cerrados</span></span>';
+    const nivel = dev >= 45 ? 'critico' : dev >= 25 ? 'alto' : '';
+    return n + '<span class="dev ' + nivel + '"><span class="barra"><i style="width:' + Math.min(100, Math.max(0, dev)) + '%"></i></span><span class="cifra">' + esc(dev) + '% devuelve' + (h.risk_label ? ' · ' + esc(h.risk_label) : '') + '</span></span>';
+  }
+  function guiaTxt(o) { return esc(o.carrier || '—') + (o.tracking_code ? ' · ' + esc(o.tracking_code) : '') + ' · #' + esc(o.order_id); }
+
+  function pintaHoy(V, activos) {
+    const riesgo = activos.filter(o => o._riesgo);
+    const plataRiesgo = riesgo.reduce((s, o) => s + (o.total || 0), 0);
+    const estancados = activos.filter(o => o._marcas.some(m => m.flag === 'estancado')).length;
+    $('kpis').innerHTML = [
+      { v: plata(plataRiesgo), t: 'plata en riesgo (' + riesgo.length + ' pedidos)', c: plataRiesgo > 0 },
+      { v: activos.filter(o => !o.current.is_final).length, t: 'pedidos activos' },
+      { v: estancados, t: 'pedidos estancados', c: estancados > 0 },
+      { v: activos.filter(o => o.current.base_state === 'novedad').length, t: 'novedades abiertas' }
+    ].map(k => '<div class="' + (k.c ? 'c' : '') + '"><b>' + esc(k.v) + '</b><span>' + esc(k.t) + '</span></div>').join('');
+    $('estados').innerHTML = Object.keys(BASES).map(b => {
+      const g = activos.filter(o => o.current.base_state === b);
+      const r = g.filter(o => o._riesgo).reduce((s, o) => s + (o.total || 0), 0);
+      return '<li class="' + (r ? 'riesgo' : '') + '"><span class="label">' + esc(BASES[b]) + '</span><span class="v">' + g.length + '</span><span class="s">' + (r ? esc(plata(r)) + ' en riesgo' : g.length ? esc(plata(g.reduce((s, o) => s + (o.total || 0), 0))) : '—') + '</span></li>';
+    }).join('');
+    const top = riesgo.slice().sort((a, b) => b._sev - a._sev || (b.total || 0) - (a.total || 0)).slice(0, 5);
+    $('urgentes').innerHTML = top.length ? top.map(o => '<tr class="fila' + (o._sev >= 3 ? ' exc' : '') + '" data-oid="' + esc(o.order_id) + '">' +
+      '<td data-label="Urgencia"><span class="pill s' + o._sev + '">' + (o._sev >= 3 ? 'alta' : o._sev === 2 ? 'media' : 'baja') + '</span></td>' +
+      '<td data-label="Pedido"><span class="estado">#' + esc(o.order_id) + '</span><span class="sub2">' + esc(o.dest_city || '—') + '</span></td>' +
+      '<td data-label="Motivo">' + esc(o._marcas.filter(m => m.flag === 'en_riesgo').map(m => MOTIVOS[m.reason_code] || m.reason_code).join(' · ')) + '</td>' +
+      '<td data-label="Estado">' + pillBase(o.current.base_state) + '<span class="guia">' + esc(o.current.raw_status) + '</span></td>' +
+      '<td data-label="Valor" class="num"><span class="valor">' + esc(plata(o.total)) + '</span></td></tr>').join('')
+      : '<tr><td colspan="5" class="vacio">Nada urgente. Ningún pedido con marca de riesgo.</td></tr>';
+  }
+
+  function pintaNovedades(lista) {
+    const plazo = S.cfg.plazo_novedad_horas;
+    const filas = lista.map(o => {
+      const h = o.current.hours_in_state || 0, resta = Math.max(0, plazo - h), dias = Math.ceil(resta / 24);
+      return { o, h, resta, urg: Math.round((o.total || 0) / Math.max(1, resta / 24)) };
+    }).sort((a, b) => b.urg - a.urg);
+    $('t-novedades').innerHTML = filas.length ? filas.map((f, i) => {
+      const o = f.o, st = o.current.subtype || 'generica', exc = o._sev >= 3;
+      const sev = f.resta <= 24 ? 3 : f.resta <= 48 ? 2 : 1;
+      const plazoTxt = f.resta <= 0 ? 'vencido' : f.resta <= 24 ? 'vence hoy' : 'quedan ' + Math.ceil(f.resta / 24) + ' días';
+      return '<tr class="fila' + (exc ? ' exc' : '') + '" data-oid="' + esc(o.order_id) + '">' +
+        '<td data-label="Plazo"><span class="pill s' + sev + '">' + esc(plazoTxt) + '</span><span class="sub2">' + esc(fmtH(f.h)) + ' en novedad</span></td>' +
+        '<td data-label="Valor" class="num"><span class="valor">' + esc(plata(o.total)) + '</span><span class="sub2">' + esc(plata(f.urg)) + ' / día</span></td>' +
+        '<td data-label="Ciudad">' + esc(o.dest_city || '—') + '<span class="sub2">' + esc(enmascara('tel', o.customer_phone) || '') + '</span></td>' +
+        '<td data-label="Comprador">' + celdaComprador(o) + '</td>' +
+        '<td data-label="Causa"><span class="tag">' + esc(CAUSAS[st] || st) + '</span>' + htmlMarcas(o._marcas) + '</td>' +
+        '<td data-label="Estado transportadora"><span class="estado">' + esc(o.current.raw_status) + '</span><span class="guia">' + guiaTxt(o) + '</span></td>' +
+        '<td data-label="Acción en Dropi"><div class="accion">' + esc(ACCIONES[st] || ACCIONES.generica) + '</div><button class="toggle" type="button" data-msg="m' + i + '" aria-expanded="false">Mensaje</button></td></tr>' +
+        '<tr class="msg" id="m' + i + '" hidden><td colspan="7"><div class="msgbox"><span class="label">Mensaje para el comprador</span><p>' + esc(MENSAJES[st] || MENSAJES.generica) + '</p><button class="copy" type="button">Copiar mensaje</button></div></td></tr>';
+    }).join('') : '<tr><td colspan="7" class="vacio">Ninguna novedad abierta. Nada por rescatar hoy.</td></tr>';
+  }
+
+  function pintaOficina(lista) {
+    const cust = S.cfg.custodia_oficina_dias;
+    $('t-en-oficina').innerHTML = lista.length ? lista.map(o => {
+      const d = (o.current.hours_in_state || 0) / 24, r = cust - d;
+      const sev = r <= 1 ? 3 : r <= S.cfg.oficina_alerta_dias_restantes ? 2 : 1;
+      return '<tr class="fila' + (sev >= 3 ? ' exc' : '') + '" data-oid="' + esc(o.order_id) + '">' +
+        '<td data-label="Custodia"><span class="pill s' + sev + '">' + esc(r <= 0 ? 'vencida' : 'quedan ' + r.toFixed(1).replace('.', ',') + ' días') + '</span><span class="sub2">' + esc(d.toFixed(1).replace('.', ',')) + ' días en oficina</span></td>' +
+        '<td data-label="Valor" class="num"><span class="valor">' + esc(plata(o.total)) + '</span></td>' +
+        '<td data-label="Ciudad">' + esc(o.dest_city || '—') + '<span class="sub2">' + esc(enmascara('tel', o.customer_phone) || '') + '</span></td>' +
+        '<td data-label="Comprador">' + esc(enmascara('nombre', o.customer_name) || '—') + '</td>' +
+        '<td data-label="Estado transportadora"><span class="estado">' + esc(o.current.raw_status) + '</span><span class="guia">' + guiaTxt(o) + '</span></td>' +
+        '<td data-label="Marcas">' + (htmlMarcas(o._marcas) || '<span class="sub2">—</span>') + '</td></tr>';
+    }).join('') : '<tr><td colspan="6" class="vacio">Ningún pedido esperando en oficina.</td></tr>';
+  }
+
+  function barra(o) {
+    const h = o.current.hours_in_state || 0, b = o._base;
+    if (!b || !b.p90_horas) return '<span class="sub2">' + esc(fmtH(h)) + '</span>';
+    const sobre = h > b.p90_horas;
+    return '<span class="bar' + (sobre ? ' sobre' : '') + '"><i style="width:' + Math.min(100, h / (b.p90_horas * 1.5) * 100) + '%"></i></span>' +
+      '<span class="sub2">' + esc(fmtH(h)) + ' · normal hasta ' + esc(fmtH(b.p90_horas)) + ' (' + esc(b.level === 'route' ? 'ruta' : b.level === 'carrier' ? 'transportadora' : b.level === 'carrier_dept' ? 'transp.+depto' : b.level === 'global' ? 'global' : 'defecto') + ')</span>';
+  }
+  function pintaRuta(lista) {
+    const orden = lista.slice().sort((a, b) => b._sev - a._sev || (b.current.hours_in_state / (b._base && b._base.p90_horas || 1)) - (a.current.hours_in_state / (a._base && a._base.p90_horas || 1)));
+    $('t-en-ruta').innerHTML = orden.length ? orden.map(o => '<tr class="fila' + (o._sev >= 2 ? ' exc' : '') + '" data-oid="' + esc(o.order_id) + '">' +
+      '<td data-label="Tiempo en ruta">' + barra(o) + '</td>' +
+      '<td data-label="Valor" class="num"><span class="valor">' + esc(plata(o.total)) + '</span></td>' +
+      '<td data-label="Ruta">' + esc((o.dest_city || '—') + ', ' + (o.dest_department || '—')) + '<span class="sub2">' + esc(o.carrier || '—') + '</span></td>' +
+      '<td data-label="Estado transportadora"><span class="estado">' + esc(o.current.raw_status) + '</span><span class="guia">' + guiaTxt(o) + '</span></td>' +
+      '<td data-label="Marcas">' + (htmlMarcas(o._marcas) || '<span class="sub2">—</span>') + '</td></tr>').join('')
+      : '<tr><td colspan="5" class="vacio">Ningún pedido en ruta.</td></tr>';
+  }
+
+  function pintaTodos(V) {
+    const fb = $('f-base').value, fc = $('f-carrier').value, fm = $('f-marca').value, q = $('f-q').value.trim().toLowerCase(), fh = $('f-hist').checked;
+    const lista = V.filter(o => (fh || !o.historico) && (!fb || o.current.base_state === fb) && (!fc || o.carrier === fc) &&
+      (!fm || (fm === 'ninguna' ? !o._marcas.length : o._marcas.some(m => m.flag === fm))) &&
+      (!q || [o.order_id, o.tracking_code, o.dest_city].some(x => String(x || '').toLowerCase().includes(q))))
+      .sort((a, b) => b._sev - a._sev || Date.parse(b.updated_at || b.created_at || 0) - Date.parse(a.updated_at || a.created_at || 0));
+    $('t-pedidos').innerHTML = lista.length ? lista.map(o => '<tr class="fila" data-oid="' + esc(o.order_id) + '">' +
+      '<td data-label="Estado">' + pillBase(o.current.base_state) + '<span class="guia">' + esc(o.current.raw_status) + '</span></td>' +
+      '<td data-label="Pedido"><span class="estado">#' + esc(o.order_id) + '</span><span class="sub2">' + esc(o.carrier || '—') + (o.historico ? ' · histórico' : '') + '</span></td>' +
+      '<td data-label="Destino">' + esc(o.dest_city || '—') + '<span class="sub2">' + esc(o.dest_department || '') + '</span></td>' +
+      '<td data-label="En el estado" class="num">' + esc(fmtH(o.current.hours_in_state)) + (o.timeline_partial ? '<span class="sub2">historial parcial</span>' : '') + '</td>' +
+      '<td data-label="Marcas">' + (htmlMarcas(o._marcas) || '<span class="sub2">—</span>') + '</td>' +
+      '<td data-label="Valor" class="num"><span class="valor">' + esc(plata(o.total)) + '</span></td></tr>').join('')
+      : '<tr><td colspan="6" class="vacio">Ningún pedido con esos filtros.</td></tr>';
+  }
+
+  function llenaFiltros(V) {
+    const fb = $('f-base');
+    if (fb.options.length === 1) Object.keys(BASES).forEach(b => fb.add(new Option(BASES[b], b)));
+    const fc = $('f-carrier'), sel = fc.value;
+    const cs = [...new Set(V.map(o => o.carrier).filter(Boolean))].sort();
+    fc.innerHTML = '<option value="">Todas</option>' + cs.map(c => '<option>' + esc(c) + '</option>').join('');
+    fc.value = sel;
+  }
+
+  function pintaPanel() {
+    $('m-sim').setAttribute('aria-pressed', String(S.cfg.modo !== 'real'));
+    $('m-real').setAttribute('aria-pressed', String(S.cfg.modo === 'real'));
+    $('m-sim').disabled = $('m-real').disabled = !S.puedeEditar || S.origen !== 'db';
+    $('modo-nota').textContent = S.cfg.modo === 'real'
+      ? 'Modo real: la sincronización lee tus pedidos con el MCP de Dropi.'
+      : 'Modo simulado: 15 pedidos inventados. Cada sincronización aplica el siguiente paso del guion (' + (S.cfg.paso_simulacion || 0) + ' de ' + ((S.escenario && S.escenario.pasos.length) || 0) + ' aplicados).';
+    $('demo').checked = demo;
+    const u = S.runUltimo;
+    const filas = u ? {
+      'Última sincronización': fecha(u.at) + ' · modo ' + u.modo + (hay(u.paso) && u.paso !== null ? ' · paso ' + (u.paso + 1) : ''),
+      'Resultado': u.pedidos_leidos + ' leídos · ' + u.cambios + ' con cambios · ' + u.nuevos + ' nuevos · ' + (hay(u.marcas_activas) ? u.marcas_activas + ' marcas' : 'marcas calculadas en la página'),
+      'Errores': (u.errores && u.errores.length) ? u.errores.join(' | ') : 'ninguno',
+      'Próxima (tarea programada)': fecha(new Date(Date.parse(u.at) + 12 * 3600000).toISOString()) + ' aprox.'
+    } : { 'Última sincronización': 'todavía no hay registro' };
+    ((S.runHist && S.runHist.items) || []).slice(1, 6).forEach((r, i) => { filas['Anterior ' + (i + 1)] = fecha(r.at) + ' · ' + r.cambios + ' cambios'; });
+    $('runs').innerHTML = Object.keys(filas).map(k => '<dt>' + esc(k) + '</dt><dd>' + esc(filas[k]) + '</dd>').join('');
+
+    const pend = Object.entries(S.unmapped).filter(([, u]) => u.estado !== 'aprobado');
+    $('unmapped').innerHTML = pend.length ? pend.map(([id, u]) => {
+      const sg = u.sugerencia || {};
+      return '<div class="unm"><span class="estado">' + esc(u.carrier || 'genérico') + ' · ' + esc(u.raw_status) + '</span>' +
+        '<p class="nota">' + (sg.base_state ? 'Sugerencia de Claude: <b>' + esc(BASES[sg.base_state] || sg.base_state) + '</b>. ' + esc(sg.justificacion || '') : 'Sin sugerencia todavía: la tarea programada la escribe en su próxima ejecución.') + '</p>' +
+        (S.puedeEditar && S.origen === 'db' ? '<div class="acciones"><select data-unm="' + esc(id) + '">' + Object.keys(BASES).map(b => '<option value="' + b + '"' + (b === (sg.base_state || 'sin_clasificar') ? ' selected' : '') + '>' + esc(BASES[b]) + '</option>').join('') + '</select><button class="mini" type="button" data-aprobar="' + esc(id) + '">Aprobar</button></div>' : '') + '</div>';
+    }).join('') : '<p class="nota">Ninguno. Todos los estados vistos tienen equivalencia.</p>';
+    pintaMapping();
+  }
+
+  function pintaMapping() {
+    if (!S.mapping) return;
+    const q = E.norm($('map-q').value), baja = $('map-baja').checked;
+    const ovs = Object.values(S.overrides).map(o => ({ carrier: o.carrier, raw_status: o.raw_status, base_state: o.base_state, subtype: o.subtype, confidence: 'manual' }));
+    const todas = ovs.concat(S.mapping.entries);
+    const f = todas.filter(e => (!baja || e.confidence === 'baja') && (!q || E.norm(e.carrier + ' ' + e.raw_status + ' ' + e.base_state + ' ' + (BASES[e.base_state] || '')).includes(q)));
+    $('maptab').innerHTML = f.slice(0, 60).map(e => '<tr class="' + (e.confidence === 'baja' ? 'baja' : '') + '"><td>' + esc(e.carrier || 'genérico') + '</td><td>' + esc(e.raw_status) + '</td><td>' + esc(BASES[e.base_state] || e.base_state) + '</td><td>' + esc(e.subtype || '') + '</td><td>' + esc(e.confidence) + '</td></tr>').join('');
+    $('map-count').textContent = f.length + ' de ' + todas.length + ' equivalencias' + (f.length > 60 ? ' (se muestran 60; filtra para ver más)' : '') + ' · versión ' + (S.mapping.version || 1);
+  }
+
+  function pintaDiag(V) {
+    const d = {
+      'Origen de datos': S.origen === 'db' ? 'Base de datos del artifact' : S.origen === 'local' ? 'Escenario en memoria (sin base de datos)' : 'cargando',
+      'Pedidos en la base': V.length + ' (' + V.filter(o => o.historico).length + ' históricos)',
+      'Marcas activas': V.reduce((s, o) => s + o._marcas.length, 0) + ' (núcleo en vivo + módulos)',
+      'Tiempos normales calculados': Object.keys(indiceBaselines()).length + ' (copia en la base: ' + (S.baselines.indice ? Object.keys(S.baselines.indice.items || {}).length : 0) + ')',
+      'Equivalencias': S.mapping ? S.mapping.entries.length + ' + ' + Object.keys(S.overrides).length + ' manuales' : '—',
+      'Plazos (supuestos, sin confirmar con Dropi)': 'novedad ' + S.cfg.plazo_novedad_horas + ' h · custodia oficina ' + S.cfg.custodia_oficina_dias + ' días',
+      'Módulos cargados': modulos().map(m => m.id + (m.version ? ' v' + m.version : '')).join(', ') || 'ninguno',
+      'MCP de Dropi en esta vista': S.mcp ? 'disponible (conector "' + S.servidor + '")' : 'no disponible'
+    };
+    $('diaglist').innerHTML = Object.keys(d).map(k => '<dt>' + esc(k) + '</dt><dd>' + esc(d[k]) + '</dd>').join('');
+  }
+
+  // ---------------------------------------------------------------- módulos
+  const montados = {};
+  function modulos() { return (window.TorreModulos && window.TorreModulos.lista) || []; }
+  function registraMotivos() {
+    modulos().forEach(m => { Object.assign(MOTIVOS, m.motivos || {}); });
+  }
+  function contexto(V) {
+    return {
+      pedidos: V, activos: V.filter(o => !o.historico), cfg: S.cfg, engine: E, db: S.origen === 'db' ? S.db : null,
+      origen: S.origen, puedeEditar: S.puedeEditar, demo, ahora: new Date().toISOString(),
+      util: { esc, plata, fmtH, fecha, enmascara, pillBase, htmlMarcas, BASES, MOTIVOS },
+      abrirPedido: abreDetalle,
+      // Escribe una marca del módulo en la base (contrato: flags/<pedido>__<modulo>__<codigo>).
+      escribeMarca: async (moduloId, marca) => {
+        if (S.origen !== 'db' || !S.puedeEditar) return false;
+        const id = E.safeId(marca.order_id + '__' + moduloId + '__' + marca.reason_code);
+        await S.db.doc('flags/' + id).set(Object.assign({ module: moduloId, active: true, severity: 1, flag: 'en_riesgo', computed_at: new Date().toISOString() }, marca));
+        return true;
+      }
+    };
+  }
+  function montaModulos(V) {
+    const ctx = contexto(V);
+    modulos().forEach(m => {
+      const sec = document.querySelector('[data-modulo="' + m.id + '"]');
+      if (!sec) return;
+      try {
+        if (!montados[m.id]) { montados[m.id] = true; sec.classList.add('activo'); if (m.montar) m.montar(sec, ctx); }
+        if (m.actualizar) m.actualizar(sec, ctx);
+      } catch (err) {
+        console.error('Módulo ' + m.id + ':', err);
+        sec.innerHTML = '<b>Módulo ' + esc(m.id) + '</b> — error al dibujar: ' + esc(err.message || err);
+      }
+    });
+  }
+
+  let pendiente = 0;
+  function render() {
+    if (pendiente) return;
+    pendiente = setTimeout(() => { pendiente = 0; renderYa(); }, 40);
+  }
+  function renderYa() {
+    if (!mapear) return;
+    $('banners').innerHTML = '';
+    const sim = S.cfg.modo !== 'real';
+    $('ribbon').hidden = !sim;
+    $('ribbon').textContent = 'Datos simulados — no son pedidos reales';
+    $('sello').textContent = sim ? 'datos simulados' : 'tu cuenta de Dropi';
+    const V = vista();
+    const act = V.filter(o => !o.historico);
+    const por = b => act.filter(o => o.current.base_state === b);
+    const nov = por('novedad'), ofi = por('en_oficina'), ruta = por('en_ruta');
+    const riesgo = act.filter(o => o._riesgo);
+    $('reporte').innerHTML = S.vacio ? 'La base de datos está vacía. Sincroniza para cargar los pedidos.' :
+      'Sigo <b>' + act.length + '</b> pedidos: <b>' + nov.length + '</b> en novedad, <b>' + ofi.length + '</b> en oficina y <b>' + riesgo.length + '</b> en riesgo por <b>' + esc(plata(riesgo.reduce((s, o) => s + (o.total || 0), 0))) + '</b>.';
+    $('meta').textContent = S.origen === 'db' ? 'Base de datos del artifact' : S.origen === 'local' ? 'Sin base de datos: escenario en memoria' : '';
+    $('sync-info').textContent = S.runUltimo ? 'Última sincronización: ' + fecha(S.runUltimo.at) : '';
+    $('n-novedades').textContent = nov.length; $('n-novedades').className = 'n' + (nov.some(o => o._riesgo) ? ' alerta' : '');
+    $('n-en-oficina').textContent = ofi.length; $('n-en-oficina').className = 'n' + (ofi.some(o => o._riesgo) ? ' alerta' : '');
+    $('n-en-ruta').textContent = ruta.length; $('n-en-ruta').className = 'n' + (ruta.some(o => o._marcas.length) ? ' alerta' : '');
+    $('n-pedidos').textContent = act.length;
+    const btn = $('btn-sync');
+    btn.hidden = !S.puedeEditar || S.origen === 'cargando';
+    btn.disabled = S.sincronizando;
+    btn.textContent = S.sincronizando ? 'Sincronizando…' : S.vacio ? 'Cargar escenario simulado' : 'Sincronizar ahora';
+
+    if (S.origen === 'local') banner('', 'Sin base de datos', 'Esta vista no pudo abrir la base de datos del artifact. Muestro el escenario simulado en memoria; los cambios no se guardan.');
+    const perd = por('perdido'); if (perd.length) banner('error', 'Pedidos perdidos o en investigación', perd.length + ' pedido(s) por ' + plata(perd.reduce((s, o) => s + (o.total || 0), 0)) + ' pueden reclamarse. Revísalos en "Todos los pedidos".');
+    const sc = por('sin_clasificar'); if (sc.length) banner('', 'Estados sin clasificar', sc.length + ' pedido(s) tienen un estado que no está en la tabla de equivalencias. Apruébalo en el panel de abajo.', { t: 'Abrir panel', f: () => { $('conexiones').open = true; $('unmapped').scrollIntoView({ behavior: 'smooth' }); } });
+    if (S.runUltimo && S.runUltimo.errores && S.runUltimo.errores.length) banner('error', 'La última sincronización tuvo errores', S.runUltimo.errores.join(' · '));
+
+    pintaHoy(V, act);
+    pintaNovedades(nov);
+    pintaOficina(ofi);
+    pintaRuta(ruta);
+    llenaFiltros(V);
+    pintaTodos(V);
+    pintaPanel();
+    pintaDiag(V);
+    montaModulos(V);
+    if (abierto) abreDetalle(abierto, true);
+  }
+
+  // ---------------------------------------------------------------- detalle
+  let abierto = null;
+  function abreDetalle(oid, refresco) {
+    const o = vista().find(x => String(x.order_id) === String(oid));
+    if (!o) return cierraDetalle();
+    abierto = oid;
+    const ahora = new Date().toISOString();
+    const tr = E.tramos(o.timeline);
+    const b = o._base;
+    const items = o.timeline.map((e, i) => {
+      const sig = o.timeline[i + 1];
+      const dur = E.horas(e.at, sig ? sig.at : ahora);
+      const base = mapear(e.carrier || o.carrier, e.raw_status).base_state;
+      return '<li class="' + (i === o.timeline.length - 1 ? 'actual' : '') + '"><span class="t">' + esc(fecha(e.at)) + (e.source === 'backfill' ? ' · carga inicial' : '') + '</span>' +
+        '<span class="r">' + esc(e.raw_status) + '</span><span class="d">' + pillBase(base) + ' ' + esc(sig ? 'duró ' + fmtH(dur) : 'lleva ' + fmtH(dur)) + '</span></li>';
+    }).reverse().join('');
+    const cmp = b && ['pre_despacho', 'en_ruta', 'en_oficina', 'novedad'].includes(o.current.base_state)
+      ? '<div class="cmp">Lleva <b>' + esc(fmtH(o.current.hours_in_state)) + '</b> en el estado «' + esc(BASES[o.current.base_state] || '') + '». Lo normal ' + (b.level === 'defecto' ? '(valor por defecto)' : 'en esta ' + (b.level === 'route' ? 'ruta' : b.level === 'carrier' ? 'transportadora' : b.level === 'carrier_dept' ? 'transportadora y departamento' : 'red') + ', ' + b.muestras + ' casos') + ': ' + (b.p50_horas ? 'mitad en ' + esc(fmtH(b.p50_horas)) + ', ' : '') + '9 de cada 10 en ' + esc(fmtH(b.p90_horas)) + '.</div>' : '';
+    const ms = o._marcas.length ? '<ul style="padding-left:18px;margin:6px 0 0">' + o._marcas.map(m => '<li>' + esc(MOTIVOS[m.reason_code] || m.reason_code) + ' <span class="sub2" style="display:inline">· ' + esc(m.module) + ' · severidad ' + esc(m.severity) + '</span></li>').join('') + '</ul>' : '<p class="nota">Sin marcas activas.</p>';
+    $('detalle').innerHTML = '<button class="cerrar" type="button" id="cerrar" aria-label="Cerrar">×</button>' +
+      '<span class="label">Pedido #' + esc(o.order_id) + (o.historico ? ' · histórico' : '') + '</span>' +
+      '<h2>' + esc(plata(o.total)) + '</h2>' + pillBase(o.current.base_state) + ' <span class="estado">' + esc(o.current.raw_status) + '</span>' +
+      '<dl class="datos"><dt>Comprador</dt><dd>' + esc(enmascara('nombre', o.customer_name) || '—') + '</dd>' +
+      '<dt>Teléfono</dt><dd>' + esc(enmascara('tel', o.customer_phone) || '—') + '</dd>' +
+      '<dt>Dirección</dt><dd>' + esc(enmascara('dir', o.address) || '—') + '</dd>' +
+      '<dt>Destino</dt><dd>' + esc((o.dest_city || '—') + ', ' + (o.dest_department || '—')) + '</dd>' +
+      '<dt>Transportadora</dt><dd>' + esc(o.carrier || '—') + (o.tracking_code ? ' · guía ' + esc(o.tracking_code) : '') + '</dd>' +
+      '<dt>Producto</dt><dd>' + esc(o.product_summary || '—') + '</dd>' +
+      '<dt>Pago</dt><dd>' + esc(o.payment_method || '—') + '</dd></dl>' +
+      cmp + '<h3 class="sub" style="margin-top:20px">Marcas</h3>' + ms +
+      '<h3 class="sub">Línea de tiempo</h3>' + (o.timeline_partial ? '<p class="nota">Historial parcial: el pedido se empezó a seguir el ' + esc(fecha(o.timeline[0].at)) + '.</p>' : '') +
+      '<ol class="tl">' + items + '</ol>';
+    $('detalle').hidden = false; $('velo').hidden = false;
+    $('cerrar').addEventListener('click', cierraDetalle);
+    if (!refresco) $('cerrar').focus();
+  }
+  function cierraDetalle() { abierto = null; $('detalle').hidden = true; $('velo').hidden = true; }
+  $('velo').addEventListener('click', cierraDetalle);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && abierto) cierraDetalle(); });
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('.toggle');
+    if (t) {
+      e.stopPropagation();
+      const p = $(t.dataset.msg), ab = t.getAttribute('aria-expanded') === 'true';
+      t.setAttribute('aria-expanded', String(!ab)); p.hidden = ab; t.textContent = ab ? 'Mensaje' : 'Ocultar mensaje';
+      return;
+    }
+    const c = e.target.closest('.copy');
+    if (c) {
+      const txt = c.parentNode.querySelector('p').textContent;
+      try { navigator.clipboard.writeText(txt).then(() => { c.textContent = 'Copiado'; setTimeout(() => { c.textContent = 'Copiar mensaje'; }, 2000); }, () => { c.textContent = 'Selecciónalo y copia'; }); } catch (err) { c.textContent = 'Selecciónalo y copia'; }
+      return;
+    }
+    const ap = e.target.closest('[data-aprobar]');
+    if (ap) { aprobar(ap.dataset.aprobar); return; }
+    const f = e.target.closest('tr.fila');
+    if (f && !e.target.closest('button')) abreDetalle(f.dataset.oid);
+  });
+
+  // ---------------------------------------------------------------- pestañas
+  function muestraVista() {
+    let v = location.hash.slice(1);
+    if (!VISTAS.includes(v)) v = 'hoy';
+    VISTAS.forEach(x => { $('v-' + x).hidden = x !== v; });
+    document.querySelectorAll('#tabs a').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  }
+  window.addEventListener('hashchange', muestraVista);
+  muestraVista();
+  ['f-base', 'f-carrier', 'f-marca', 'f-hist'].forEach(id => $(id).addEventListener('change', render));
+  $('f-q').addEventListener('input', render);
+  $('map-q').addEventListener('input', pintaMapping);
+  $('map-baja').addEventListener('change', pintaMapping);
+  $('demo').addEventListener('change', () => { demo = $('demo').checked; try { localStorage.setItem('torre-demo', demo ? '1' : '0'); } catch (e) {} render(); });
+
+  // ---------------------------------------------------------------- escrituras
+  async function escribe(escrituras) {
+    for (const w of escrituras) {
+      if (S.origen === 'db') await S.db.doc(w.path).set(w.data);
+      else aplicaLocal(w);
+    }
+    if (S.origen !== 'db') render();
+  }
+  function aplicaLocal(w) {
+    const [col, id] = w.path.split('/');
+    if (col === 'orders') S.orders[id] = w.data;
+    else if (col === 'flags') S.flags[id] = w.data;
+    else if (col === 'baselines') S.baselines[id] = w.data;
+    else if (col === 'unmapped') S.unmapped[id] = w.data;
+    else if (col === 'mapping_overrides') { S.overrides[id] = w.data; rehaceMapper(); }
+    else if (w.path === 'config/main') S.cfg = E.cfgCompleta(w.data);
+    else if (w.path === 'runs/ultimo') S.runUltimo = w.data;
+    else if (w.path === 'runs/historial') S.runHist = w.data;
+  }
+  function entradaMotor(extra) {
+    const ord = {}; Object.values(S.orders).forEach(o => { ord[o.order_id] = o; });
+    return Object.assign({ config: S.cfg, ahora: new Date().toISOString(), ordenes: ord, marcas: S.flags, unmapped: S.unmapped,
+      historial: S.runHist, mapping: S.mapping, overrides: Object.values(S.overrides), escenario: S.escenario }, extra || {});
+  }
+
+  async function sincronizar() {
+    if (S.sincronizando) return;
+    S.sincronizando = true; render();
+    try {
+      let extra = {};
+      if (S.vacio || !Object.keys(S.orders).length) extra.semilla = true;
+      else if (S.cfg.modo === 'real') {
+        if (!S.mcp) throw { message: 'El MCP de Dropi no está disponible en esta vista. Conéctalo y autoriza la página.' };
+        extra.itemsApi = await traePedidos();
+      }
+      const r = E.sincroniza(entradaMotor(extra));
+      if (extra.semilla && S.escenario && S.escenario.unmapped_sugerencias) {
+        r.escrituras.forEach(w => { const sg = w.path.startsWith('unmapped/') && S.escenario.unmapped_sugerencias[w.path.slice(9)]; if (sg) w.data.sugerencia = sg; });
+      }
+      await escribe(r.escrituras);
+      if (S.cfg.modo === 'real' && S.mcp) await completaHuellas();
+      S.vacio = false;
+    } catch (err) {
+      banner('error', 'No se pudo sincronizar', (err && err.message) || 'Error desconocido.');
+    } finally {
+      S.sincronizando = false; render();
+    }
+  }
+  $('btn-sync').addEventListener('click', sincronizar);
+
+  async function cambiaModo(m) {
+    if (S.origen !== 'db' || S.cfg.modo === m) return;
+    const c = Object.assign({}, S.cfg, { modo: m });
+    try { await S.db.doc('config/main').set(c); } catch (e) { banner('error', 'No se pudo cambiar el modo', e.message || ''); }
+  }
+  $('m-sim').addEventListener('click', () => cambiaModo('simulado'));
+  $('m-real').addEventListener('click', () => cambiaModo('real'));
+
+  async function aprobar(id) {
+    const u = S.unmapped[id]; if (!u || S.origen !== 'db') return;
+    const sel = document.querySelector('[data-unm="' + CSS.escape(id) + '"]');
+    const base = sel ? sel.value : 'sin_clasificar';
+    try {
+      await S.db.doc('mapping_overrides/' + id).set({ carrier: u.carrier || '', raw_status: u.raw_status, base_state: base,
+        subtype: (u.sugerencia && u.sugerencia.base_state === base && u.sugerencia.subtype) || null, is_final: ['entregado', 'anulado'].includes(base), approved_at: new Date().toISOString() });
+      await S.db.doc('unmapped/' + id).set(Object.assign({}, u, { estado: 'aprobado', aprobado_como: base }));
+    } catch (e) { banner('error', 'No se pudo aprobar', e.message || ''); }
+  }
+
+  // ---------------------------------------------------------------- MCP (modo real)
+  function conReintento(fn) {
+    return fn().catch(err => {
+      if (!err || err.retryable !== true) throw err;
+      return new Promise(r => setTimeout(r, Math.min(err.retryAfterMs || 0, 60000) || 600)).then(fn);
+    });
+  }
+  function llamar(tool, input) {
+    return conReintento(() => S.mcp.callTool(S.servidor, tool, input, {})).then(res => res.payload);
+  }
+  async function traePedidos() {
+    const hasta = new Date(), desde = new Date(hasta.getTime() - 89 * 86400000);
+    const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    let items = [], start = 0, tam = 100;
+    for (let p = 0; p < 20; p++) {
+      let r;
+      try { r = await llamar('list_orders', { from: ymd(desde), until: ymd(hasta), start, result_number: tam }); }
+      catch (err) { if (err && err.code === 'response_too_large' && tam > 25) { tam = tam / 2; p--; continue; } throw err; }
+      const lote = (Array.isArray(r) ? r : (r && r.items)) || [];
+      items = items.concat(lote);
+      if (lote.length < tam) break;
+      start += tam;
+    }
+    return items;
+  }
+  function leeHuella(p) {
+    if (!p) return null;
+    let o = p;
+    if (typeof p === 'string') {
+      if (/no se encontr/i.test(p)) return null;
+      o = {}; p.split('\n').forEach(l => { const i = l.indexOf(':'); if (i > 0) o[l.slice(0, i).trim()] = l.slice(i + 1).trim(); });
+    }
+    if (!isFinite(Number(o.return_probability))) return null;
+    return { return_probability: Number(o.return_probability), delivery_probability: Number(o.delivery_probability), risk_label: o.risk_label || null, buyer_type: o.buyer_type || null };
+  }
+  async function completaHuellas() {
+    const faltan = Object.values(S.orders).filter(o => !o.huella && o.customer_phone && o.current && o.current.base_state === 'novedad').slice(0, 20);
+    for (const o of faltan) {
+      try {
+        const h = leeHuella(await llamar('get_customer_fingerprint_profile', { phone: String(o.customer_phone).replace(/\D/g, '') }));
+        if (h) await S.db.doc('orders/' + E.safeId(o.order_id)).set(Object.assign({}, o, { huella: h }));
+      } catch (e) { /* una huella que falla no detiene la sincronización */ }
+    }
+  }
+
+  // ---------------------------------------------------------------- arranque
+  function arrancaLocal() {
+    if (S.origen === 'db') return;
+    S.origen = 'local';
+    const r = E.sincroniza({ semilla: true, config: E.CONFIG_DEFECTO, mapping: S.mapping, escenario: S.escenario, ordenes: {}, marcas: {} });
+    r.escrituras.forEach(aplicaLocal);
+    S.vacio = false;
+    render();
+  }
+
+  function suscribe() {
+    const db = S.db;
+    let llego = false;
+    const timer = setTimeout(() => { if (!llego) banner('', 'La base de datos tarda en responder', 'Los datos pueden no estar al día todavía.'); }, 10000);
+    const col = (nombre, destino, alCambiar) => db.collection(nombre).onSnapshot(snap => {
+      const m = {}; snap.docs.forEach(d => { m[d.id] = d.data(); });
+      S[destino] = m;
+      if (nombre === 'orders' && !snap.metadata.fromCache) { llego = true; clearTimeout(timer); S.vacio = snap.empty; }
+      if (alCambiar) alCambiar();
+      render();
+    }, err => { clearTimeout(timer); banner('error', 'Se perdió la conexión con la base de datos', (err && err.message) || ''); });
+    col('orders', 'orders');
+    col('flags', 'flags');
+    col('baselines', 'baselines');
+    col('unmapped', 'unmapped');
+    col('mapping_overrides', 'overrides', rehaceMapper);
+    db.doc('config/main').onSnapshot(s => { if (s.exists) S.cfg = E.cfgCompleta(s.data()); render(); }, () => {});
+    db.doc('runs/ultimo').onSnapshot(s => { S.runUltimo = s.exists ? s.data() : null; render(); }, () => {});
+    db.doc('runs/historial').onSnapshot(s => { S.runHist = s.exists ? s.data() : null; render(); }, () => {});
+  }
+
+  Promise.all([
+    fetch('status-mapping.json', { cache: 'no-store' }).then(r => r.json()),
+    fetch('mock-escenario.json', { cache: 'no-store' }).then(r => r.json())
+  ]).then(([m, e]) => {
+    S.mapping = m; S.escenario = e; rehaceMapper(); registraMotivos(); render();
+    const respaldo = setTimeout(arrancaLocal, 12000);
+    if (window.claude && window.claude.use) {
+      window.claude.use('db').then(db => {
+        if (!db) { clearTimeout(respaldo); arrancaLocal(); return; }
+        clearTimeout(respaldo);
+        S.db = db; S.origen = 'db';
+        suscribe();
+      }, () => { clearTimeout(respaldo); arrancaLocal(); });
+      window.claude.use('user').then(u => {
+        if (!u) return;
+        Promise.resolve(u.canEdit && u.canEdit()).then(v => { if (v === false) { S.puedeEditar = false; render(); } }, () => {});
+      }, () => {});
+      window.claude.use('mcp').then(mcp => {
+        if (!mcp) return;
+        return mcp.listTools().then(res => {
+          const s = (res.servers || []).find(x => /dropi/i.test(x.server || ''));
+          if (s) { S.mcp = mcp; S.servidor = s.server; render(); }
+        });
+      }).catch(() => {});
+      window.claude.use('permissions').then(p => {
+        if (!p) return;
+        const b = $('permisos'); b.hidden = false;
+        const lee = () => p.state('mcp:' + S.servidor).then(s => { $('permiso-estado').textContent = 'Permiso de Dropi: ' + ({ granted: 'concedido', prompt: 'se pedirá en la primera llamada', denied: 'denegado', unavailable: 'no disponible' }[s] || s); }, () => {});
+        lee();
+        b.addEventListener('click', () => p.manage().then(lee, () => {}));
+      }, () => {});
+    } else {
+      clearTimeout(respaldo); arrancaLocal();
+    }
+  }).catch(err => {
+    $('reporte').textContent = 'No se pudieron cargar los archivos de la página.';
+    banner('error', 'Sin datos', (err && err.message) || '');
+  });
+}
+</script>
+</body></html>

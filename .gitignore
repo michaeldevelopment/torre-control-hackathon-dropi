@@ -1,0 +1,4 @@
+node_modules/
+tests/salida.html
+.DS_Store
+.env

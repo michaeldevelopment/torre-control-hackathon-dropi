@@ -1,0 +1,1736 @@
+{
+ "_nota": "Datos simulados para el demo. Nombres, teléfonos, direcciones y guías son inventados. Fechas relativas al 13-dic-2026 00:00 (-05:00).",
+ "referencia": "2026-12-13T00:00-05:00",
+ "pedidos": [
+  {
+   "order_id": "93211042",
+   "carrier": "Envia",
+   "tracking_code": "249321104217",
+   "dest_city": "Bogota D.C.",
+   "dest_department": "Cundinamarca",
+   "total": 219800,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Comprador Dos",
+   "customer_phone": "3012347390",
+   "address": "Carrera 7 #45-12",
+   "product_summary": "Maleta Manos Libre x2",
+   "created_at": "2026-12-07T00:00-05:00",
+   "history": [
+    {
+     "at": "2026-12-07T00:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-12-07T06:00-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-12-07T12:00-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-12-07T20:00-05:00",
+     "raw_status": "DESPACHADA"
+    },
+    {
+     "at": "2026-12-09T03:20-05:00",
+     "raw_status": "EN TRANSITO"
+    },
+    {
+     "at": "2026-12-10T10:40-05:00",
+     "raw_status": "EN BODEGA DESTINO"
+    },
+    {
+     "at": "2026-12-11T18:00-05:00",
+     "raw_status": "NOVEDAD"
+    }
+   ],
+   "huella": {
+    "return_probability": 88,
+    "delivery_probability": 5,
+    "risk_label": "Critica",
+    "buyer_type": "Frecuente"
+   }
+  },
+  {
+   "order_id": "93204655",
+   "carrier": "Interrapidisimo",
+   "tracking_code": "249320465517",
+   "dest_city": "Soledad",
+   "dest_department": "Atlantico",
+   "total": 149900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Comprador Cuatro",
+   "customer_phone": "3034564821",
+   "address": "Calle 30 #8-21",
+   "product_summary": "Brazalete Pulsera Capibara x3",
+   "created_at": "2026-12-08T00:00-05:00",
+   "history": [
+    {
+     "at": "2026-12-08T00:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-12-08T06:00-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-12-08T12:00-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-12-08T20:00-05:00",
+     "raw_status": "ENVÍO ADMITIDO"
+    },
+    {
+     "at": "2026-12-09T20:00-05:00",
+     "raw_status": "INGRESADO A BODEGA"
+    },
+    {
+     "at": "2026-12-10T20:00-05:00",
+     "raw_status": "VIAJANDO EN RUTA NACIONAL"
+    },
+    {
+     "at": "2026-12-11T20:00-05:00",
+     "raw_status": "EN DISTRIBUCIÓN URBANA"
+    },
+    {
+     "at": "2026-12-12T20:00-05:00",
+     "raw_status": "PARA NUEVO INTENTO ENTREGA"
+    }
+   ],
+   "huella": {
+    "return_probability": 15,
+    "delivery_probability": 70,
+    "risk_label": "Probable",
+    "buyer_type": "Frecuente"
+   }
+  },
+  {
+   "order_id": "93198771",
+   "carrier": "Domina",
+   "tracking_code": "249319877117",
+   "dest_city": "Puerto Asis",
+   "dest_department": "Putumayo",
+   "total": 189900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Comprador Tres",
+   "customer_phone": "3023451265",
+   "address": "Barrio Centro, casa 14",
+   "product_summary": "Maleta Manos Libre x1",
+   "created_at": "2026-12-07T00:00-05:00",
+   "history": [
+    {
+     "at": "2026-12-07T00:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-12-07T06:00-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-12-07T12:00-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-12-07T20:00-05:00",
+     "raw_status": "EN PROCESO"
+    },
+    {
+     "at": "2026-12-09T10:00-05:00",
+     "raw_status": "CARGADO EN BASE"
+    },
+    {
+     "at": "2026-12-11T00:00-05:00",
+     "raw_status": "TRANSPORTE NACIONAL"
+    },
+    {
+     "at": "2026-12-12T14:00-05:00",
+     "raw_status": "NO SE CUBRE LA ZONA"
+    }
+   ],
+   "huella": {
+    "return_probability": 12,
+    "delivery_probability": 80,
+    "risk_label": "Confiable",
+    "buyer_type": "Esporadico"
+   }
+  },
+  {
+   "order_id": "93207913",
+   "carrier": "Coordinadora",
+   "tracking_code": "249320791317",
+   "dest_city": "Cali",
+   "dest_department": "Valle del Cauca",
+   "total": 259800,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Comprador Uno",
+   "customer_phone": "3001236648",
+   "address": "Calle 10 #20-30",
+   "product_summary": "Reloj Q12 para Ninos x2",
+   "created_at": "2026-12-03T00:00-05:00",
+   "history": [
+    {
+     "at": "2026-12-03T00:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-12-03T06:00-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-12-03T12:00-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-12-03T20:00-05:00",
+     "raw_status": "A RECIBIR POR COORDINADORA"
+    },
+    {
+     "at": "2026-12-05T02:00-05:00",
+     "raw_status": "EN TERMINAL ORIGEN"
+    },
+    {
+     "at": "2026-12-06T08:00-05:00",
+     "raw_status": "EN TRANSPORTE"
+    },
+    {
+     "at": "2026-12-07T14:00-05:00",
+     "raw_status": "EN TERMINAL DESTINO"
+    },
+    {
+     "at": "2026-12-08T20:00-05:00",
+     "raw_status": "CERRADO POR INCIDENCIA, VER CAUSA"
+    }
+   ]
+  },
+  {
+   "order_id": "93215588",
+   "carrier": "Domina",
+   "tracking_code": "249321558817",
+   "dest_city": "Medellin",
+   "dest_department": "Antioquia",
+   "total": 99900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Comprador Ocho",
+   "customer_phone": "3078900514",
+   "address": "Carrera 70 #44-16",
+   "product_summary": "Maleta Manos Libre x1",
+   "created_at": "2026-12-08T00:00-05:00",
+   "history": [
+    {
+     "at": "2026-12-08T00:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-12-08T06:00-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-12-08T12:00-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-12-08T20:00-05:00",
+     "raw_status": "EN PROCESO"
+    },
+    {
+     "at": "2026-12-10T02:40-05:00",
+     "raw_status": "CARGADO EN BASE"
+    },
+    {
+     "at": "2026-12-11T09:20-05:00",
+     "raw_status": "TRANSPORTE NACIONAL"
+    },
+    {
+     "at": "2026-12-12T16:00-05:00",
+     "raw_status": "PROBLEMAS DE ORDEN PUBLICO"
+    }
+   ],
+   "huella": {
+    "return_probability": 50,
+    "delivery_probability": 22,
+    "risk_label": "Critica",
+    "buyer_type": "Frecuente"
+   }
+  },
+  {
+   "order_id": "93189336",
+   "carrier": "Interrapidisimo",
+   "tracking_code": "249318933617",
+   "dest_city": "Bucaramanga",
+   "dest_department": "Santander",
+   "total": 129900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Comprador Seis",
+   "customer_phone": "3056789077",
+   "address": "Calle 56 #19-40",
+   "product_summary": "Brazalete Pulsera Capibara x2",
+   "created_at": "2026-12-04T00:00-05:00",
+   "history": [
+    {
+     "at": "2026-12-04T00:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-12-04T06:00-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-12-04T12:00-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-12-04T20:00-05:00",
+     "raw_status": "ENVÍO ADMITIDO"
+    },
+    {
+     "at": "2026-12-06T05:20-05:00",
+     "raw_status": "INGRESADO A BODEGA"
+    },
+    {
+     "at": "2026-12-07T14:40-05:00",
+     "raw_status": "VIAJANDO EN RUTA NACIONAL"
+    },
+    {
+     "at": "2026-12-09T00:00-05:00",
+     "raw_status": "RECLAME EN OFICINA"
+    }
+   ]
+  },
+  {
+   "order_id": "93176452",
+   "carrier": "Coordinadora",
+   "tracking_code": "249317645217",
+   "dest_city": "Cali",
+   "dest_department": "Valle del Cauca",
+   "total": 84900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Comprador Siete",
+   "customer_phone": "3067895903",
+   "address": "Transversal 9 #3-18",
+   "product_summary": "Brazalete Pulsera Capibara x1",
+   "created_at": "2026-12-07T00:00-05:00",
+   "history": [
+    {
+     "at": "2026-12-07T00:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-12-07T06:00-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-12-07T12:00-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-12-07T20:00-05:00",
+     "raw_status": "A RECIBIR POR COORDINADORA"
+    },
+    {
+     "at": "2026-12-08T21:00-05:00",
+     "raw_status": "EN TERMINAL ORIGEN"
+    },
+    {
+     "at": "2026-12-09T22:00-05:00",
+     "raw_status": "EN TRANSPORTE"
+    },
+    {
+     "at": "2026-12-10T23:00-05:00",
+     "raw_status": "EN TERMINAL DESTINO"
+    },
+    {
+     "at": "2026-12-12T00:00-05:00",
+     "raw_status": "EN PUNTO DROOP"
+    }
+   ]
+  },
+  {
+   "order_id": "93231882",
+   "carrier": "Envia",
+   "tracking_code": "249323188217",
+   "dest_city": "Cali",
+   "dest_department": "Valle del Cauca",
+   "total": 159900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Comprador Once",
+   "customer_phone": "3101233344",
+   "address": "Avenida 6 #23-40",
+   "product_summary": "Reloj Q12 para Ninos x1",
+   "created_at": "2026-12-09T00:00-05:00",
+   "history": [
+    {
+     "at": "2026-12-09T00:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-12-09T06:00-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-12-09T12:00-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-12-09T20:00-05:00",
+     "raw_status": "DESPACHADA"
+    },
+    {
+     "at": "2026-12-10T19:20-05:00",
+     "raw_status": "EN TRANSITO"
+    },
+    {
+     "at": "2026-12-11T18:40-05:00",
+     "raw_status": "EN BODEGA DESTINO"
+    },
+    {
+     "at": "2026-12-12T18:00-05:00",
+     "raw_status": "EN REPARTO"
+    }
+   ]
+  },
+  {
+   "order_id": "93220104",
+   "carrier": "Envia",
+   "tracking_code": "249322010417",
+   "dest_city": "Villavicencio",
+   "dest_department": "Meta",
+   "total": 174900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Comprador Cinco",
+   "customer_phone": "3045673182",
+   "address": "Carrera 40 #12-05 apto",
+   "product_summary": "Maleta Manos Libre x1",
+   "created_at": "2026-12-07T00:00-05:00",
+   "history": [
+    {
+     "at": "2026-12-07T00:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-12-07T06:00-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-12-07T12:00-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-12-07T20:00-05:00",
+     "raw_status": "DESPACHADA"
+    },
+    {
+     "at": "2026-12-09T14:00-05:00",
+     "raw_status": "EN TRANSITO"
+    },
+    {
+     "at": "2026-12-11T08:00-05:00",
+     "raw_status": "SIN MOVIMIENTOS"
+    }
+   ]
+  },
+  {
+   "order_id": "93233590",
+   "carrier": "Coordinadora",
+   "tracking_code": "249323359017",
+   "dest_city": "Cali",
+   "dest_department": "Valle del Cauca",
+   "total": 389900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Comprador Trece",
+   "customer_phone": "3123455566",
+   "address": "Calle 5 #66-20",
+   "product_summary": "Reloj Q12 para Ninos x3",
+   "created_at": "2026-12-06T00:00-05:00",
+   "history": [
+    {
+     "at": "2026-12-06T00:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-12-06T06:00-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-12-06T12:00-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-12-06T20:00-05:00",
+     "raw_status": "A RECIBIR POR COORDINADORA"
+    },
+    {
+     "at": "2026-12-07T05:00-05:00",
+     "raw_status": "EN TERMINAL ORIGEN"
+    },
+    {
+     "at": "2026-12-07T14:00-05:00",
+     "raw_status": "EN TRANSPORTE"
+    }
+   ]
+  },
+  {
+   "order_id": "93232004",
+   "carrier": "Interrapidisimo",
+   "tracking_code": "249323200417",
+   "dest_city": "Bucaramanga",
+   "dest_department": "Santander",
+   "total": 94900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Comprador Doce",
+   "customer_phone": "3112344455",
+   "address": "Calle 36 #22-14",
+   "product_summary": "Brazalete Pulsera Capibara x1",
+   "created_at": "2026-12-12T00:00-05:00",
+   "history": [
+    {
+     "at": "2026-12-12T00:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-12-12T06:00-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-12-12T19:00-05:00",
+     "raw_status": "GUIA_GENERADA"
+    }
+   ]
+  },
+  {
+   "order_id": "93230011",
+   "carrier": "Interrapidisimo",
+   "tracking_code": "249323001117",
+   "dest_city": "Bogota D.C.",
+   "dest_department": "Cundinamarca",
+   "total": 139900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Comprador Nueve",
+   "customer_phone": "3089011122",
+   "address": "Calle 93 #11-30",
+   "product_summary": "Brazalete Pulsera Capibara x2",
+   "created_at": "2026-12-08T00:00-05:00",
+   "history": [
+    {
+     "at": "2026-12-08T00:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-12-08T06:00-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-12-08T12:00-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-12-08T20:00-05:00",
+     "raw_status": "ENVÍO ADMITIDO"
+    },
+    {
+     "at": "2026-12-09T16:00-05:00",
+     "raw_status": "INGRESADO A BODEGA"
+    },
+    {
+     "at": "2026-12-10T12:00-05:00",
+     "raw_status": "VIAJANDO EN RUTA NACIONAL"
+    },
+    {
+     "at": "2026-12-11T08:00-05:00",
+     "raw_status": "EN DISTRIBUCIÓN URBANA"
+    },
+    {
+     "at": "2026-12-12T04:00-05:00",
+     "raw_status": "ENTREGA EXITOSA"
+    }
+   ]
+  },
+  {
+   "order_id": "93230540",
+   "carrier": "Envia",
+   "tracking_code": "249323054017",
+   "dest_city": "Medellin",
+   "dest_department": "Antioquia",
+   "total": 109900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Comprador Diez",
+   "customer_phone": "3090122233",
+   "address": "Calle 10 sur #30-11",
+   "product_summary": "Maleta Manos Libre x1",
+   "created_at": "2026-12-04T00:00-05:00",
+   "history": [
+    {
+     "at": "2026-12-04T00:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-12-04T06:00-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-12-04T12:00-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-12-04T20:00-05:00",
+     "raw_status": "DESPACHADA"
+    },
+    {
+     "at": "2026-12-06T09:00-05:00",
+     "raw_status": "EN TRANSITO"
+    },
+    {
+     "at": "2026-12-07T22:00-05:00",
+     "raw_status": "EN BODEGA DESTINO"
+    },
+    {
+     "at": "2026-12-09T11:00-05:00",
+     "raw_status": "EN REPARTO"
+    },
+    {
+     "at": "2026-12-11T00:00-05:00",
+     "raw_status": "DEVOLUCION"
+    }
+   ]
+  },
+  {
+   "order_id": "93234401",
+   "carrier": "Interrapidisimo",
+   "tracking_code": "249323440117",
+   "dest_city": "Barranquilla",
+   "dest_department": "Atlantico",
+   "total": 179900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Comprador Catorce",
+   "customer_phone": "3134566677",
+   "address": "Carrera 46 #80-15",
+   "product_summary": "Reloj Q12 para Ninos x1",
+   "created_at": "2026-12-04T00:00-05:00",
+   "history": [
+    {
+     "at": "2026-12-04T00:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-12-04T06:00-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-12-04T12:00-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-12-04T20:00-05:00",
+     "raw_status": "ENVÍO ADMITIDO"
+    },
+    {
+     "at": "2026-12-06T13:20-05:00",
+     "raw_status": "INGRESADO A BODEGA"
+    },
+    {
+     "at": "2026-12-08T06:40-05:00",
+     "raw_status": "VIAJANDO EN RUTA NACIONAL"
+    },
+    {
+     "at": "2026-12-10T00:00-05:00",
+     "raw_status": "EN INVESTIGACIÓN"
+    }
+   ]
+  },
+  {
+   "order_id": "93235012",
+   "carrier": "Veloces",
+   "tracking_code": "249323501217",
+   "dest_city": "Pereira",
+   "dest_department": "Risaralda",
+   "total": 119900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Comprador Quince",
+   "customer_phone": "3145677788",
+   "address": "Calle 19 #9-50",
+   "product_summary": "Maleta Manos Libre x1",
+   "created_at": "2026-12-08T00:00-05:00",
+   "history": [
+    {
+     "at": "2026-12-08T00:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-12-08T06:00-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-12-08T12:00-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-12-08T20:00-05:00",
+     "raw_status": "RECOLECCION"
+    },
+    {
+     "at": "2026-12-09T19:20-05:00",
+     "raw_status": "RECOGIDO"
+    },
+    {
+     "at": "2026-12-10T18:40-05:00",
+     "raw_status": "EN TRANSITO"
+    },
+    {
+     "at": "2026-12-11T18:00-05:00",
+     "raw_status": "EN VALIDACION DE RUTA"
+    }
+   ]
+  }
+ ],
+ "historicos": [
+  {
+   "order_id": "93100001",
+   "carrier": "Envia",
+   "tracking_code": "239310000109",
+   "dest_city": "Bogota D.C.",
+   "dest_department": "Cundinamarca",
+   "total": 169900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Histórico 1",
+   "customer_phone": "3100007311",
+   "address": "Dirección simulada 1",
+   "product_summary": "Producto simulado x1",
+   "created_at": "2026-11-18T20:00-05:00",
+   "history": [
+    {
+     "at": "2026-11-18T20:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-11-19T02:05-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-11-19T08:11-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-11-19T16:19-05:00",
+     "raw_status": "DESPACHADA"
+    },
+    {
+     "at": "2026-11-20T02:40-05:00",
+     "raw_status": "EN TRANSITO"
+    },
+    {
+     "at": "2026-11-20T13:02-05:00",
+     "raw_status": "EN BODEGA DESTINO"
+    },
+    {
+     "at": "2026-11-20T23:24-05:00",
+     "raw_status": "EN REPARTO"
+    },
+    {
+     "at": "2026-11-21T09:45-05:00",
+     "raw_status": "ENTREGADA"
+    }
+   ]
+  },
+  {
+   "order_id": "93100002",
+   "carrier": "Envia",
+   "tracking_code": "239310000209",
+   "dest_city": "Bogota D.C.",
+   "dest_department": "Cundinamarca",
+   "total": 109900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Histórico 2",
+   "customer_phone": "3100014622",
+   "address": "Dirección simulada 2",
+   "product_summary": "Producto simulado x1",
+   "created_at": "2026-11-25T13:00-05:00",
+   "history": [
+    {
+     "at": "2026-11-25T13:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-11-25T19:59-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-11-26T02:59-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-11-26T12:19-05:00",
+     "raw_status": "DESPACHADA"
+    },
+    {
+     "at": "2026-11-27T05:08-05:00",
+     "raw_status": "EN TRANSITO"
+    },
+    {
+     "at": "2026-11-27T21:58-05:00",
+     "raw_status": "EN BODEGA DESTINO"
+    },
+    {
+     "at": "2026-11-28T14:47-05:00",
+     "raw_status": "EN REPARTO"
+    },
+    {
+     "at": "2026-11-29T07:36-05:00",
+     "raw_status": "ENTREGADA"
+    }
+   ]
+  },
+  {
+   "order_id": "93100003",
+   "carrier": "Envia",
+   "tracking_code": "239310000309",
+   "dest_city": "Bogota D.C.",
+   "dest_department": "Cundinamarca",
+   "total": 89900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Histórico 3",
+   "customer_phone": "3100021933",
+   "address": "Dirección simulada 3",
+   "product_summary": "Producto simulado x1",
+   "created_at": "2026-11-27T22:00-05:00",
+   "history": [
+    {
+     "at": "2026-11-27T22:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-11-28T04:16-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-11-28T10:33-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-11-28T18:56-05:00",
+     "raw_status": "DESPACHADA"
+    },
+    {
+     "at": "2026-11-29T05:27-05:00",
+     "raw_status": "EN TRANSITO"
+    },
+    {
+     "at": "2026-11-29T15:59-05:00",
+     "raw_status": "EN BODEGA DESTINO"
+    },
+    {
+     "at": "2026-11-30T02:30-05:00",
+     "raw_status": "EN REPARTO"
+    },
+    {
+     "at": "2026-11-30T13:02-05:00",
+     "raw_status": "ENTREGADA"
+    }
+   ]
+  },
+  {
+   "order_id": "93100004",
+   "carrier": "Envia",
+   "tracking_code": "239310000409",
+   "dest_city": "Bogota D.C.",
+   "dest_department": "Cundinamarca",
+   "total": 109900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Histórico 4",
+   "customer_phone": "3100029244",
+   "address": "Dirección simulada 4",
+   "product_summary": "Producto simulado x1",
+   "created_at": "2026-11-11T11:00-05:00",
+   "history": [
+    {
+     "at": "2026-11-11T11:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-11-11T15:29-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-11-11T19:58-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-11-12T01:56-05:00",
+     "raw_status": "DESPACHADA"
+    },
+    {
+     "at": "2026-11-12T16:11-05:00",
+     "raw_status": "EN TRANSITO"
+    },
+    {
+     "at": "2026-11-13T06:25-05:00",
+     "raw_status": "EN BODEGA DESTINO"
+    },
+    {
+     "at": "2026-11-13T20:40-05:00",
+     "raw_status": "EN REPARTO"
+    },
+    {
+     "at": "2026-11-14T10:54-05:00",
+     "raw_status": "ENTREGADA"
+    }
+   ]
+  },
+  {
+   "order_id": "93100005",
+   "carrier": "Envia",
+   "tracking_code": "239310000509",
+   "dest_city": "Bogota D.C.",
+   "dest_department": "Cundinamarca",
+   "total": 169900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Histórico 5",
+   "customer_phone": "3100036555",
+   "address": "Dirección simulada 5",
+   "product_summary": "Producto simulado x1",
+   "created_at": "2026-11-08T04:00-05:00",
+   "history": [
+    {
+     "at": "2026-11-08T04:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-11-08T10:59-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-11-08T17:59-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-11-09T03:19-05:00",
+     "raw_status": "DESPACHADA"
+    },
+    {
+     "at": "2026-11-09T13:47-05:00",
+     "raw_status": "EN TRANSITO"
+    },
+    {
+     "at": "2026-11-10T00:15-05:00",
+     "raw_status": "EN BODEGA DESTINO"
+    },
+    {
+     "at": "2026-11-10T10:43-05:00",
+     "raw_status": "EN REPARTO"
+    },
+    {
+     "at": "2026-11-10T21:11-05:00",
+     "raw_status": "ENTREGADA"
+    }
+   ]
+  },
+  {
+   "order_id": "93100006",
+   "carrier": "Coordinadora",
+   "tracking_code": "239310000609",
+   "dest_city": "Cali",
+   "dest_department": "Valle del Cauca",
+   "total": 109900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Histórico 6",
+   "customer_phone": "3100043866",
+   "address": "Dirección simulada 6",
+   "product_summary": "Producto simulado x1",
+   "created_at": "2026-11-16T23:00-05:00",
+   "history": [
+    {
+     "at": "2026-11-16T23:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-11-17T07:53-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-11-17T16:46-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-11-18T04:37-05:00",
+     "raw_status": "A RECIBIR POR COORDINADORA"
+    },
+    {
+     "at": "2026-11-18T15:53-05:00",
+     "raw_status": "EN TERMINAL ORIGEN"
+    },
+    {
+     "at": "2026-11-19T03:10-05:00",
+     "raw_status": "EN TRANSPORTE"
+    },
+    {
+     "at": "2026-11-19T14:27-05:00",
+     "raw_status": "EN TERMINAL DESTINO"
+    },
+    {
+     "at": "2026-11-20T01:44-05:00",
+     "raw_status": "EN REPARTO"
+    },
+    {
+     "at": "2026-11-20T13:01-05:00",
+     "raw_status": "ENTREGADA"
+    }
+   ]
+  },
+  {
+   "order_id": "93100007",
+   "carrier": "Coordinadora",
+   "tracking_code": "239310000709",
+   "dest_city": "Cali",
+   "dest_department": "Valle del Cauca",
+   "total": 129900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Histórico 7",
+   "customer_phone": "3100051177",
+   "address": "Dirección simulada 7",
+   "product_summary": "Producto simulado x1",
+   "created_at": "2026-11-19T11:00-05:00",
+   "history": [
+    {
+     "at": "2026-11-19T11:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-11-19T15:53-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-11-19T20:47-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-11-20T03:18-05:00",
+     "raw_status": "A RECIBIR POR COORDINADORA"
+    },
+    {
+     "at": "2026-11-20T15:00-05:00",
+     "raw_status": "EN TERMINAL ORIGEN"
+    },
+    {
+     "at": "2026-11-21T02:43-05:00",
+     "raw_status": "EN TRANSPORTE"
+    },
+    {
+     "at": "2026-11-21T14:25-05:00",
+     "raw_status": "EN TERMINAL DESTINO"
+    },
+    {
+     "at": "2026-11-22T02:08-05:00",
+     "raw_status": "EN REPARTO"
+    },
+    {
+     "at": "2026-11-22T13:50-05:00",
+     "raw_status": "ENTREGADA"
+    }
+   ]
+  },
+  {
+   "order_id": "93100008",
+   "carrier": "Coordinadora",
+   "tracking_code": "239310000809",
+   "dest_city": "Cali",
+   "dest_department": "Valle del Cauca",
+   "total": 109900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Histórico 8",
+   "customer_phone": "3100058488",
+   "address": "Dirección simulada 8",
+   "product_summary": "Producto simulado x1",
+   "created_at": "2026-11-11T03:00-05:00",
+   "history": [
+    {
+     "at": "2026-11-11T03:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-11-11T08:04-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-11-11T13:08-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-11-11T19:53-05:00",
+     "raw_status": "A RECIBIR POR COORDINADORA"
+    },
+    {
+     "at": "2026-11-12T10:22-05:00",
+     "raw_status": "EN TERMINAL ORIGEN"
+    },
+    {
+     "at": "2026-11-13T00:52-05:00",
+     "raw_status": "EN TRANSPORTE"
+    },
+    {
+     "at": "2026-11-13T15:21-05:00",
+     "raw_status": "EN TERMINAL DESTINO"
+    },
+    {
+     "at": "2026-11-14T05:51-05:00",
+     "raw_status": "EN REPARTO"
+    },
+    {
+     "at": "2026-11-14T20:20-05:00",
+     "raw_status": "ENTREGADA"
+    }
+   ]
+  },
+  {
+   "order_id": "93100009",
+   "carrier": "Coordinadora",
+   "tracking_code": "239310000909",
+   "dest_city": "Cali",
+   "dest_department": "Valle del Cauca",
+   "total": 89900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Histórico 9",
+   "customer_phone": "3100065799",
+   "address": "Dirección simulada 9",
+   "product_summary": "Producto simulado x1",
+   "created_at": "2026-11-17T21:00-05:00",
+   "history": [
+    {
+     "at": "2026-11-17T21:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-11-18T03:49-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-11-18T10:39-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-11-18T19:45-05:00",
+     "raw_status": "A RECIBIR POR COORDINADORA"
+    },
+    {
+     "at": "2026-11-19T07:08-05:00",
+     "raw_status": "EN TERMINAL ORIGEN"
+    },
+    {
+     "at": "2026-11-19T18:31-05:00",
+     "raw_status": "EN TRANSPORTE"
+    },
+    {
+     "at": "2026-11-20T05:53-05:00",
+     "raw_status": "EN TERMINAL DESTINO"
+    },
+    {
+     "at": "2026-11-20T17:16-05:00",
+     "raw_status": "EN REPARTO"
+    },
+    {
+     "at": "2026-11-21T04:38-05:00",
+     "raw_status": "ENTREGADA"
+    }
+   ]
+  },
+  {
+   "order_id": "93100010",
+   "carrier": "Coordinadora",
+   "tracking_code": "239310001009",
+   "dest_city": "Cali",
+   "dest_department": "Valle del Cauca",
+   "total": 129900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Histórico 10",
+   "customer_phone": "3100073110",
+   "address": "Dirección simulada 10",
+   "product_summary": "Producto simulado x1",
+   "created_at": "2026-11-09T18:00-05:00",
+   "history": [
+    {
+     "at": "2026-11-09T18:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-11-10T00:34-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-11-10T07:09-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-11-10T15:56-05:00",
+     "raw_status": "A RECIBIR POR COORDINADORA"
+    },
+    {
+     "at": "2026-11-11T06:07-05:00",
+     "raw_status": "EN TERMINAL ORIGEN"
+    },
+    {
+     "at": "2026-11-11T20:19-05:00",
+     "raw_status": "EN TRANSPORTE"
+    },
+    {
+     "at": "2026-11-12T10:30-05:00",
+     "raw_status": "EN TERMINAL DESTINO"
+    },
+    {
+     "at": "2026-11-13T00:42-05:00",
+     "raw_status": "EN REPARTO"
+    },
+    {
+     "at": "2026-11-13T14:53-05:00",
+     "raw_status": "ENTREGADA"
+    }
+   ]
+  },
+  {
+   "order_id": "93100011",
+   "carrier": "Interrapidisimo",
+   "tracking_code": "239310001109",
+   "dest_city": "Bucaramanga",
+   "dest_department": "Santander",
+   "total": 109900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Histórico 11",
+   "customer_phone": "3100080421",
+   "address": "Dirección simulada 11",
+   "product_summary": "Producto simulado x1",
+   "created_at": "2026-11-14T06:00-05:00",
+   "history": [
+    {
+     "at": "2026-11-14T06:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-11-14T14:37-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-11-14T23:15-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-11-15T10:46-05:00",
+     "raw_status": "ENVÍO ADMITIDO"
+    },
+    {
+     "at": "2026-11-16T00:44-05:00",
+     "raw_status": "INGRESADO A BODEGA"
+    },
+    {
+     "at": "2026-11-16T14:41-05:00",
+     "raw_status": "VIAJANDO EN RUTA NACIONAL"
+    },
+    {
+     "at": "2026-11-17T04:39-05:00",
+     "raw_status": "EN DISTRIBUCIÓN URBANA"
+    },
+    {
+     "at": "2026-11-17T18:37-05:00",
+     "raw_status": "ENTREGA EXITOSA"
+    }
+   ]
+  },
+  {
+   "order_id": "93100012",
+   "carrier": "Interrapidisimo",
+   "tracking_code": "239310001209",
+   "dest_city": "Bucaramanga",
+   "dest_department": "Santander",
+   "total": 169900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Histórico 12",
+   "customer_phone": "3100087732",
+   "address": "Dirección simulada 12",
+   "product_summary": "Producto simulado x1",
+   "created_at": "2026-11-03T19:00-05:00",
+   "history": [
+    {
+     "at": "2026-11-03T19:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-11-04T02:33-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-11-04T10:06-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-11-04T20:11-05:00",
+     "raw_status": "ENVÍO ADMITIDO"
+    },
+    {
+     "at": "2026-11-05T09:15-05:00",
+     "raw_status": "INGRESADO A BODEGA"
+    },
+    {
+     "at": "2026-11-05T22:20-05:00",
+     "raw_status": "VIAJANDO EN RUTA NACIONAL"
+    },
+    {
+     "at": "2026-11-06T11:25-05:00",
+     "raw_status": "EN DISTRIBUCIÓN URBANA"
+    },
+    {
+     "at": "2026-11-07T00:30-05:00",
+     "raw_status": "ENTREGA EXITOSA"
+    }
+   ]
+  },
+  {
+   "order_id": "93100013",
+   "carrier": "Interrapidisimo",
+   "tracking_code": "239310001309",
+   "dest_city": "Bucaramanga",
+   "dest_department": "Santander",
+   "total": 149900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Histórico 13",
+   "customer_phone": "3100095043",
+   "address": "Dirección simulada 13",
+   "product_summary": "Producto simulado x1",
+   "created_at": "2026-11-19T08:00-05:00",
+   "history": [
+    {
+     "at": "2026-11-19T08:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-11-19T14:34-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-11-19T21:09-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-11-20T05:55-05:00",
+     "raw_status": "ENVÍO ADMITIDO"
+    },
+    {
+     "at": "2026-11-20T19:44-05:00",
+     "raw_status": "INGRESADO A BODEGA"
+    },
+    {
+     "at": "2026-11-21T09:34-05:00",
+     "raw_status": "VIAJANDO EN RUTA NACIONAL"
+    },
+    {
+     "at": "2026-11-21T23:24-05:00",
+     "raw_status": "EN DISTRIBUCIÓN URBANA"
+    },
+    {
+     "at": "2026-11-22T13:13-05:00",
+     "raw_status": "ENTREGA EXITOSA"
+    }
+   ]
+  },
+  {
+   "order_id": "93100014",
+   "carrier": "Interrapidisimo",
+   "tracking_code": "239310001409",
+   "dest_city": "Bucaramanga",
+   "dest_department": "Santander",
+   "total": 149900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Histórico 14",
+   "customer_phone": "3100102354",
+   "address": "Dirección simulada 14",
+   "product_summary": "Producto simulado x1",
+   "created_at": "2026-11-19T05:00-05:00",
+   "history": [
+    {
+     "at": "2026-11-19T05:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-11-19T13:54-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-11-19T22:48-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-11-20T10:40-05:00",
+     "raw_status": "ENVÍO ADMITIDO"
+    },
+    {
+     "at": "2026-11-20T22:49-05:00",
+     "raw_status": "INGRESADO A BODEGA"
+    },
+    {
+     "at": "2026-11-21T10:57-05:00",
+     "raw_status": "VIAJANDO EN RUTA NACIONAL"
+    },
+    {
+     "at": "2026-11-21T23:05-05:00",
+     "raw_status": "EN DISTRIBUCIÓN URBANA"
+    },
+    {
+     "at": "2026-11-22T11:13-05:00",
+     "raw_status": "ENTREGA EXITOSA"
+    }
+   ]
+  },
+  {
+   "order_id": "93100015",
+   "carrier": "Interrapidisimo",
+   "tracking_code": "239310001509",
+   "dest_city": "Bucaramanga",
+   "dest_department": "Santander",
+   "total": 89900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Histórico 15",
+   "customer_phone": "3100109665",
+   "address": "Dirección simulada 15",
+   "product_summary": "Producto simulado x1",
+   "created_at": "2026-11-23T14:00-05:00",
+   "history": [
+    {
+     "at": "2026-11-23T14:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-11-23T18:55-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-11-23T23:51-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-11-24T06:25-05:00",
+     "raw_status": "ENVÍO ADMITIDO"
+    },
+    {
+     "at": "2026-11-24T21:20-05:00",
+     "raw_status": "INGRESADO A BODEGA"
+    },
+    {
+     "at": "2026-11-25T12:15-05:00",
+     "raw_status": "VIAJANDO EN RUTA NACIONAL"
+    },
+    {
+     "at": "2026-11-26T03:11-05:00",
+     "raw_status": "EN DISTRIBUCIÓN URBANA"
+    },
+    {
+     "at": "2026-11-26T18:06-05:00",
+     "raw_status": "ENTREGA EXITOSA"
+    }
+   ]
+  },
+  {
+   "order_id": "93100016",
+   "carrier": "Envia",
+   "tracking_code": "239310001609",
+   "dest_city": "Medellin",
+   "dest_department": "Antioquia",
+   "total": 129900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Histórico 16",
+   "customer_phone": "3100116976",
+   "address": "Dirección simulada 16",
+   "product_summary": "Producto simulado x1",
+   "created_at": "2026-11-07T22:00-05:00",
+   "history": [
+    {
+     "at": "2026-11-07T22:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-11-08T05:52-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-11-08T13:44-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-11-09T00:13-05:00",
+     "raw_status": "DESPACHADA"
+    },
+    {
+     "at": "2026-11-09T12:33-05:00",
+     "raw_status": "EN TRANSITO"
+    },
+    {
+     "at": "2026-11-10T00:53-05:00",
+     "raw_status": "EN BODEGA DESTINO"
+    },
+    {
+     "at": "2026-11-10T13:13-05:00",
+     "raw_status": "EN REPARTO"
+    },
+    {
+     "at": "2026-11-11T01:33-05:00",
+     "raw_status": "ENTREGADA"
+    }
+   ]
+  },
+  {
+   "order_id": "93100017",
+   "carrier": "Envia",
+   "tracking_code": "239310001709",
+   "dest_city": "Medellin",
+   "dest_department": "Antioquia",
+   "total": 149900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Histórico 17",
+   "customer_phone": "3100124287",
+   "address": "Dirección simulada 17",
+   "product_summary": "Producto simulado x1",
+   "created_at": "2026-11-18T02:00-05:00",
+   "history": [
+    {
+     "at": "2026-11-18T02:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-11-18T07:52-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-11-18T13:45-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-11-18T21:36-05:00",
+     "raw_status": "DESPACHADA"
+    },
+    {
+     "at": "2026-11-19T09:27-05:00",
+     "raw_status": "EN TRANSITO"
+    },
+    {
+     "at": "2026-11-19T21:18-05:00",
+     "raw_status": "EN BODEGA DESTINO"
+    },
+    {
+     "at": "2026-11-20T09:09-05:00",
+     "raw_status": "EN REPARTO"
+    },
+    {
+     "at": "2026-11-20T21:01-05:00",
+     "raw_status": "ENTREGADA"
+    }
+   ]
+  },
+  {
+   "order_id": "93100018",
+   "carrier": "Envia",
+   "tracking_code": "239310001809",
+   "dest_city": "Medellin",
+   "dest_department": "Antioquia",
+   "total": 89900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Histórico 18",
+   "customer_phone": "3100131598",
+   "address": "Dirección simulada 18",
+   "product_summary": "Producto simulado x1",
+   "created_at": "2026-11-26T22:00-05:00",
+   "history": [
+    {
+     "at": "2026-11-26T22:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-11-27T06:44-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-11-27T15:28-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-11-28T03:06-05:00",
+     "raw_status": "DESPACHADA"
+    },
+    {
+     "at": "2026-11-28T14:49-05:00",
+     "raw_status": "EN TRANSITO"
+    },
+    {
+     "at": "2026-11-29T02:32-05:00",
+     "raw_status": "EN BODEGA DESTINO"
+    },
+    {
+     "at": "2026-11-29T14:15-05:00",
+     "raw_status": "EN REPARTO"
+    },
+    {
+     "at": "2026-11-30T01:58-05:00",
+     "raw_status": "ENTREGADA"
+    }
+   ]
+  },
+  {
+   "order_id": "93100019",
+   "carrier": "Domina",
+   "tracking_code": "239310001909",
+   "dest_city": "Barranquilla",
+   "dest_department": "Atlantico",
+   "total": 149900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Histórico 19",
+   "customer_phone": "3100138909",
+   "address": "Dirección simulada 19",
+   "product_summary": "Producto simulado x1",
+   "created_at": "2026-11-27T01:00-05:00",
+   "history": [
+    {
+     "at": "2026-11-27T01:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-11-27T08:34-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-11-27T16:08-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-11-28T02:13-05:00",
+     "raw_status": "EN PROCESO"
+    },
+    {
+     "at": "2026-11-28T16:06-05:00",
+     "raw_status": "CARGADO EN BASE"
+    },
+    {
+     "at": "2026-11-29T05:59-05:00",
+     "raw_status": "TRANSPORTE NACIONAL"
+    },
+    {
+     "at": "2026-11-29T19:52-05:00",
+     "raw_status": "BODEGA DESTINO"
+    },
+    {
+     "at": "2026-11-30T09:45-05:00",
+     "raw_status": "ASIGNADO A COURIER"
+    },
+    {
+     "at": "2026-11-30T23:38-05:00",
+     "raw_status": "DESPACHO EFECTIVO"
+    }
+   ]
+  },
+  {
+   "order_id": "93100020",
+   "carrier": "Domina",
+   "tracking_code": "239310002009",
+   "dest_city": "Barranquilla",
+   "dest_department": "Atlantico",
+   "total": 89900,
+   "payment_method": "CON RECAUDO",
+   "customer_name": "Histórico 20",
+   "customer_phone": "3100146220",
+   "address": "Dirección simulada 20",
+   "product_summary": "Producto simulado x1",
+   "created_at": "2026-11-19T02:00-05:00",
+   "history": [
+    {
+     "at": "2026-11-19T02:00-05:00",
+     "raw_status": "PENDIENTE CONFIRMACION"
+    },
+    {
+     "at": "2026-11-19T08:03-05:00",
+     "raw_status": "PENDIENTE"
+    },
+    {
+     "at": "2026-11-19T14:06-05:00",
+     "raw_status": "GUIA_GENERADA"
+    },
+    {
+     "at": "2026-11-19T22:10-05:00",
+     "raw_status": "EN PROCESO"
+    },
+    {
+     "at": "2026-11-20T12:11-05:00",
+     "raw_status": "CARGADO EN BASE"
+    },
+    {
+     "at": "2026-11-21T02:11-05:00",
+     "raw_status": "TRANSPORTE NACIONAL"
+    },
+    {
+     "at": "2026-11-21T16:12-05:00",
+     "raw_status": "BODEGA DESTINO"
+    },
+    {
+     "at": "2026-11-22T06:13-05:00",
+     "raw_status": "ASIGNADO A COURIER"
+    },
+    {
+     "at": "2026-11-22T20:13-05:00",
+     "raw_status": "DESPACHO EFECTIVO"
+    }
+   ]
+  }
+ ],
+ "pasos": [
+  {
+   "nombre": "Paso 1",
+   "cambios": [
+    {
+     "order_id": "93231882",
+     "raw_status": "ENTREGADA"
+    },
+    {
+     "order_id": "93204655",
+     "raw_status": "EN DISTRIBUCIÓN URBANA"
+    },
+    {
+     "order_id": "93232004",
+     "raw_status": "ENVÍO ADMITIDO"
+    }
+   ]
+  },
+  {
+   "nombre": "Paso 2",
+   "cambios": [
+    {
+     "order_id": "93211042",
+     "raw_status": "NOVEDAD SOLUCIONADA"
+    },
+    {
+     "order_id": "93176452",
+     "raw_status": "ENTREGADA"
+    }
+   ]
+  },
+  {
+   "nombre": "Paso 3",
+   "cambios": [
+    {
+     "order_id": "93189336",
+     "raw_status": "DEVOLUCIÓN POR CONFIRMACIÓN DEL CLIENTE"
+    },
+    {
+     "order_id": "93207913",
+     "raw_status": "DEVOLUCION"
+    },
+    {
+     "order_id": "93234401",
+     "raw_status": "INDEMNIZADA POR DROPI"
+    }
+   ]
+  },
+  {
+   "nombre": "Paso 4 (sin cambios)",
+   "cambios": []
+  }
+ ],
+ "unmapped_sugerencias": {
+  "VELOCES__EN-VALIDACION-DE-RUTA": {
+   "base_state": "en_ruta",
+   "subtype": null,
+   "justificacion": "Por el nombre parece una verificación interna de la ruta antes del reparto; el paquete sigue con la transportadora."
+  }
+ }
+}

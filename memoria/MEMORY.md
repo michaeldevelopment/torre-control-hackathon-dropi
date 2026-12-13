@@ -1,0 +1,21 @@
+# Índice de memoria
+
+- [hackathon-bases](hackathon-bases.md) — criterios y pesos, premios, reglas oficiales (solo Claude, propiedad intelectual a Dropi)
+- [entrega-y-plazo](entrega-y-plazo.md) — qué se entrega (video de 60 s + cuestionario) y el cierre del lunes 14-dic a las 12:00
+- [competencia-lives](competencia-lives.md) — lo que mostraron Dewer y Fer en los lives y por qué la torre va después del despacho
+- [decision-pivote](decision-pivote.md) — del agente de 5 módulos a la torre post-despacho; ideas descartadas y por qué
+- [decision-alcance](decision-alcance.md) — qué entra (A, B, F, H, I), qué no, y la regla de complejidad
+- [decision-arquitectura](decision-arquitectura.md) — todo dentro de Claude: artifact + base de datos + tarea programada; lo derivado se calcula en vivo
+- [normalizacion-estados](normalizacion-estados.md) — los 207 estados a 9 estados base: criterio, tabla de equivalencias, casos ambiguos
+- [linea-de-tiempo](linea-de-tiempo.md) — por qué hay consultas periódicas (el MCP solo da el estado actual) y cómo se arma el historial
+- [marcas-y-umbrales](marcas-y-umbrales.md) — las marcas del núcleo, sus reglas y los plazos supuestos (sin confirmar con Dropi)
+- [modulos](modulos.md) — qué hace cada módulo B, F, H, I, su archivo y prefijo de marcas
+- [artifact](artifact.md) — URL, slug, archivos, capacidades y colecciones de la base de datos del artifact
+- [tarea-programada](tarea-programada.md) — la sincronización cada 12 h: horario, qué hace y su riesgo pendiente
+- [escenario-simulado](escenario-simulado.md) — los 15 pedidos simulados, los 20 históricos y los 4 pasos del guion
+- [mcp-dropi-capacidades](mcp-dropi-capacidades.md) — herramientas del MCP, límites y lo que NO permite
+- [chatea](chatea.md) — Chatea Pro ya tiene WhatsApp y voz: la torre no lo duplica
+- [pitch](pitch.md) — argumento central, diferenciación frente a Fer y Dewer, y estructura del video
+- [pendientes-validar](pendientes-validar.md) — preguntas abiertas que bloquean el modo real o la entrega
+- [plan](plan.md) — cronograma hasta la entrega del lunes
+- [repositorio](repositorio.md) — estructura del repo, pruebas, trabajo en paralelo y cómo se publica

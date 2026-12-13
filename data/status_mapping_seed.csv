@@ -1,0 +1,208 @@
+carrier,raw_status,base_state,subtype,is_final,confidence,note
+,PENDIENTE CONFIRMACION,pre_despacho,,false,alta,
+,PENDIENTE,pre_despacho,,false,alta,
+,GENERANDO_GUIA,pre_despacho,,false,alta,
+,ERROR_GENERANDO_GUIA,pre_despacho,error,false,alta,Requiere acción del vendedor
+,GUIA_GENERADA,pre_despacho,,false,alta,
+,GUIA_ANULADA,anulado,,true,alta,
+,CANCELADO,anulado,,true,alta,
+,RECHAZADO,sin_clasificar,,false,baja,Verificar: rechazo del cliente vs rechazo del proveedor/bodega
+,ENTREGADO,entregado,,true,alta,
+,DEVOLUCION,devolucion,,false,alta,
+,NOVEDAD SOLUCIONADA,en_ruta,novedad_resuelta,false,media,Novedad gestionada; espera nuevo intento
+,PREPARADO PARA TRANSPORTADORA,pre_despacho,,false,alta,
+,INDEMNIZADA POR DROPI,perdido,indemnizacion_pagada,true,alta,
+,DEVOLUCION EN TRANSITO,devolucion,,false,alta,
+,ENTREGADO A TRANSPORTADORA,en_ruta,,false,alta,
+,EN BODEGA DROPI,sin_clasificar,,false,baja,Verificar: alistamiento vs devolución recibida
+,RECOGIDO POR DROPI,en_ruta,,false,media,
+,RECIBIDO PAU,sin_clasificar,,false,baja,Verificar significado
+,RECIBIDO POR DROPI,sin_clasificar,,false,baja,Verificar: puede ser devolución recibida
+,FINALIZADO POR RETENCION,sin_clasificar,,false,baja,Verificar significado
+,PROCESO FINALIZADO,sin_clasificar,,false,baja,Verificar resultado final
+Servientrega,INGRESO AL CENTRO LOGISTICO,en_ruta,,false,alta,
+Servientrega,EN ZONA DE DISTRIBUCION,en_ruta,,false,alta,
+Servientrega,ENTREGA VERIFICADA,entregado,,true,alta,
+Servientrega,SALIO A CIUDAD DESTINO,en_ruta,,false,alta,
+Servientrega,REPORTADO ENTREGADO,entregado,revisar,true,media,Reportado; no verificado
+Envia,SIN MOVIMIENTOS,en_ruta,sin_movimiento,false,alta,Activa marca estancado
+Envia,GENERADA,pre_despacho,,false,alta,
+Envia,PRODUCIDA,pre_despacho,,false,media,
+Envia,ANULADA,anulado,,true,alta,
+Envia,DESPACHADA,en_ruta,,false,alta,
+Envia,EN BODEGA DESTINO,en_ruta,,false,alta,
+Envia,EN REPARTO,en_ruta,,false,alta,
+Envia,ENTREGADA,entregado,,true,alta,
+Envia,NOVEDAD,novedad,generica,false,alta,
+Envia,NO TRANSMITIDA,pre_despacho,error,false,media,
+Envia,EN PROCESO DE INDEMNIZACION,perdido,indemnizacion_proceso,false,alta,
+Envia,INDEMNIZADA,perdido,indemnizacion_pagada,true,alta,
+Envia,DEVOLUCION,devolucion,,false,alta,
+Envia,ENTREGADA DIGITALIZADA,entregado,,true,alta,
+Envia,EN TRANSITO,en_ruta,,false,alta,
+Envia,DESPACHADA DE TRANSITO,en_ruta,,false,alta,
+Envia,EN ESPERA DE RX,en_ruta,,false,media,Reexpedición
+Envia,EN REEXPEDICION,en_ruta,,false,media,
+Envia,EN ESPERA DE RUTA DOMESTICA,en_ruta,,false,alta,
+Envia,EN ESPERA DE CITA,novedad,cliente,false,alta,
+Envia,CITA PROGRAMADA,en_ruta,novedad_resuelta,false,media,
+Envia,SOLUCIONADA EN MALLA,en_ruta,novedad_resuelta,false,media,
+Envia,ORIGEN DOMESTICO EN ESPERA DE DESPACHO NACIONAL,en_ruta,,false,alta,
+Envia,MERCANCIA RECOGIDA,en_ruta,,false,alta,
+Envia,STAND BY,en_ruta,sin_movimiento,false,media,Activa marca estancado
+Envia,DESTRUCCION - SALVAMENTO - DONACION,perdido,disposicion_final,true,alta,
+Envia,REZAGO,perdido,sin_movimiento,false,media,Activa marca estancado
+Envia,DEVOLUCION PARCIAL,devolucion,revisar,false,media,
+Envia,REDIRECCIONADO,en_ruta,,false,alta,
+Envia,ENTREGADA CON OBSERVACION,entregado,revisar,true,media,
+Envia,DEVUELTA,devolucion,,true,alta,
+Coordinadora,GUIA NO EXISTE,sin_clasificar,error,false,baja,Error de guía
+Coordinadora,A RECIBIR POR COORDINADORA,pre_despacho,,false,alta,
+Coordinadora,EN TERMINAL ORIGEN,en_ruta,,false,alta,
+Coordinadora,EN TRANSPORTE,en_ruta,,false,alta,
+Coordinadora,EN TERMINAL DESTINO,en_ruta,,false,alta,
+Coordinadora,EN REPARTO,en_ruta,,false,alta,
+Coordinadora,ENTREGADA,entregado,,true,alta,
+Coordinadora,"CERRADO POR INCIDENCIA, VER CAUSA",novedad,incidencia,false,alta,
+Coordinadora,EN PUNTO DROOP,en_oficina,,false,alta,
+Interrapidisimo,ENVÍO ADMITIDO,en_ruta,,false,alta,
+Interrapidisimo,ENVO ADMITIDO,en_ruta,,false,alta,Alias codificación rota
+Interrapidisimo,ADMITIDA,en_ruta,,false,alta,
+Interrapidisimo,INGRESADO A BODEGA,en_ruta,,false,alta,
+Interrapidisimo,CENTRO ACOPIO,en_ruta,,false,alta,
+Interrapidisimo,VIAJANDO EN RUTA NACIONAL,en_ruta,,false,alta,
+Interrapidisimo,VIAJANDO EN RUTA REGIONAL,en_ruta,,false,alta,
+Interrapidisimo,TRANSITO NACIONAL,en_ruta,,false,alta,
+Interrapidisimo,TRANSITO REGIONAL,en_ruta,,false,alta,
+Interrapidisimo,TRANSITO URBANO,en_ruta,,false,alta,
+Interrapidisimo,DESPACHADO PARA BODEGA,en_ruta,,false,alta,
+Interrapidisimo,EN DISTRIBUCIÓN URBANA,en_ruta,,false,alta,
+Interrapidisimo,EN DISTRIBUCIN URBANA,en_ruta,,false,alta,Alias codificación rota
+Interrapidisimo,EN DISTRIBUCION URBANA AGENCIA,en_ruta,,false,alta,
+Interrapidisimo,DISTRIBUCIÓN,en_ruta,,false,alta,
+Interrapidisimo,DISTRIBUCIN,en_ruta,,false,alta,Alias codificación rota
+Interrapidisimo,DISTRIBUCION,en_ruta,,false,alta,
+Interrapidisimo,REPARTO,en_ruta,,false,alta,
+Interrapidisimo,REENVIO,en_ruta,,false,alta,
+Interrapidisimo,PARA RECLAMAR EN OFICINA,en_oficina,,false,alta,
+Interrapidisimo,RECLAME EN OFICINA,en_oficina,,false,alta,
+Interrapidisimo,EN CONFIRMACIÓN TELEFÓNICA,novedad,cliente,false,alta,
+Interrapidisimo,EN CONFIRMACIN TELEFNICA,novedad,cliente,false,alta,Alias codificación rota
+Interrapidisimo,TELEMERCADEO,novedad,cliente,false,media,
+Interrapidisimo,PARA NUEVO INTENTO ENTREGA,novedad,cliente,false,alta,
+Interrapidisimo,INTENTO DE ENTREGA,novedad,cliente,false,alta,
+Interrapidisimo,EN AUDITORIA EN TERRENO,novedad,incidencia,false,media,
+Interrapidisimo,ENTREGA EXITOSA,entregado,,true,alta,
+Interrapidisimo,ENTREGADA,entregado,,true,alta,
+Interrapidisimo,PRUEBA DE ENTREGA DIGITALIZADA,entregado,,true,alta,
+Interrapidisimo,PRUEBA DE ENTREGA ARCHIVADA,entregado,,true,alta,
+Interrapidisimo,DIGITALIZADA,entregado,,true,media,
+Interrapidisimo,ARCHIVADA,sin_clasificar,,false,baja,Verificar: archivo de prueba de entrega vs cierre
+Interrapidisimo,EN PROCESO DE DEVOLUCIÓN,devolucion,,false,alta,
+Interrapidisimo,EN PROCESO DE DEVOLUCIN,devolucion,,false,alta,Alias codificación rota
+Interrapidisimo,PARA DEVOLVER AL REMITENTE,devolucion,,false,alta,
+Interrapidisimo,DEVOLUCIÓN POR CONFIRMACIÓN DEL CLIENTE,devolucion,,false,alta,
+Interrapidisimo,DEVOLUCIÓN RATIFICADA,devolucion,,false,alta,
+Interrapidisimo,DEVOLUCIN RATIFICADA,devolucion,,false,alta,Alias codificación rota
+Interrapidisimo,DEVUELTO AL REMITENTE,devolucion,,true,alta,
+Interrapidisimo,EN INVESTIGACIÓN,perdido,investigacion,false,alta,
+Interrapidisimo,NO LLEGO EL ENVÍO FÍSICO,perdido,investigacion,false,media,Paquete nunca recibido por la transportadora
+Interrapidisimo,NO LLEGO EL ENVO FSICO,perdido,investigacion,false,media,Alias codificación rota
+Interrapidisimo,INCAUTADO POR AUTORIDADES,perdido,retenido,true,alta,
+Interrapidisimo,INCAUTADO,perdido,retenido,true,alta,
+Interrapidisimo,DISPOSICIÓN FINAL,perdido,disposicion_final,true,media,
+Interrapidisimo,DISPOSICIN FINAL,perdido,disposicion_final,true,media,Alias codificación rota
+Interrapidisimo,PARA BODEGA FINAL/CUSTODIA,perdido,custodia,false,media,Verificar si aplica reclamo
+Interrapidisimo,EN BODEGA FINAL/CUSTODIA,perdido,custodia,false,media,Verificar si aplica reclamo
+Interrapidisimo,DOCUMENTO ANULADA,anulado,,true,alta,
+Interrapidisimo,ANULADA,anulado,,true,alta,
+Interrapidisimo,FACTURADO,sin_clasificar,administrativo,false,baja,Estado administrativo
+Interrapidisimo,NOTA CRÉDITO,sin_clasificar,administrativo,false,baja,Estado administrativo
+Interrapidisimo,NOTA CRDITO,sin_clasificar,administrativo,false,baja,Alias codificación rota
+Domina,EN PROCESO,pre_despacho,,false,media,
+Domina,CARGADO EN BASE,en_ruta,,false,alta,
+Domina,BODEGA,en_ruta,,false,media,
+Domina,RECEPCION BODEGA,en_ruta,,false,alta,
+Domina,ASIGNADO A ZONA,en_ruta,,false,alta,
+Domina,BODEGA DESTINO,en_ruta,,false,alta,
+Domina,TRANSPORTE NACIONAL,en_ruta,,false,alta,
+Domina,ASIGNADO A COURIER,en_ruta,,false,alta,
+Domina,ASIGNADO A SUCURSAL DESTINO,en_ruta,,false,alta,
+Domina,ENTREGA,entregado,,true,alta,
+Domina,DESPACHO EFECTIVO,entregado,,true,alta,
+Domina,DESPACHO EFECTIVO DIGITALIZADA,entregado,,true,alta,
+Domina,ENTREGA DIGITALIZADA,entregado,,true,alta,
+Domina,DESPACHO EFECTIVO AL REMITENTE,devolucion,,true,alta,Entregado de vuelta al remitente
+Domina,NOVEDAD,novedad,generica,false,alta,
+Domina,NOVEDAD EN AEROPUERTO,novedad,externo,false,alta,
+Domina,PROBLEMAS DE ORDEN PUBLICO,novedad,externo,false,alta,
+Domina,CIERRE DE VIAS PUBLICAS,novedad,externo,false,alta,
+Domina,CONDICIONES CLIMATOLOGICAS ADVERSAS,novedad,externo,false,alta,
+Domina,NO SE CUBRE LA ZONA,novedad,direccion_zona,false,alta,
+Domina,MAL ZONIFICADO,novedad,direccion_zona,false,alta,
+Domina,CERRADO O NO HAY QUIEN RECIBA,novedad,cliente,false,alta,
+Domina,GUIA SIN SOBRE,sin_clasificar,error,false,baja,Verificar significado
+Domina,DEVOLUCION,devolucion,,false,alta,
+Domina,DEV OTROS,devolucion,,false,media,
+Domina,DEV CERRADO CUARENTENA,devolucion,,false,media,
+Domina,"COMPENSACIÓN (HURTO, PERDIDA, AVERIA)",perdido,siniestro,false,alta,
+Domina,FISICO NO RECIBIDO,perdido,investigacion,false,media,Paquete nunca recibido por la transportadora
+Veloces,RECOLECCION,pre_despacho,,false,alta,
+Veloces,RECOGIDO,en_ruta,,false,alta,
+Veloces,EN BODEGA ORIGEN,en_ruta,,false,alta,
+Veloces,EN RUTA,en_ruta,,false,alta,
+Veloces,EN CAMINO,en_ruta,,false,alta,
+Veloces,EN TRANSITO,en_ruta,,false,alta,
+Veloces,BODEGA DESTINO,en_ruta,,false,alta,
+Veloces,RECIBIDO PUNTO DE VENTA,en_oficina,,false,media,Verificar si es para recoger por el cliente
+Veloces,ENTREGADO,entregado,,true,alta,
+Veloces,NOVEDAD,novedad,generica,false,alta,
+Veloces,CANCELADO,anulado,,true,alta,
+Veloces,DEVOLUCION,devolucion,,false,alta,
+Veloces,EN PROCESO DE DEVOLUCION,devolucion,,false,alta,
+Veloces,TRANSITO A DEVOLUCION PROVEEDOR,devolucion,,false,alta,
+Veloces,NOVEDAD DEVOLUCION,devolucion,revisar,false,media,
+Veloces,DEVOLUCION EN BODEGA,devolucion,,true,alta,
+Veloces,DEVOLUCION EN RUTA,devolucion,,false,alta,
+Veloces,SINIESTRO,perdido,siniestro,false,alta,
+Veloces,INCAUTADO,perdido,retenido,true,alta,
+SUPPLI-EXPRESS-ESM,GUIA GENERADA,pre_despacho,,false,alta,
+SUPPLI-EXPRESS-ESM,AGENDADO,en_ruta,,false,media,
+SUPPLI-EXPRESS-ESM,EN ALISTAMIENTO EN OFICINA DE ORIGEN,en_ruta,,false,alta,
+SUPPLI-EXPRESS-ESM,EN TRANSITO A CIUDAD DESTINO,en_ruta,,false,alta,
+SUPPLI-EXPRESS-ESM,LLEGO A OFICINA DE DESTINO,en_ruta,,false,media,Verificar si es oficina para recoger (en_oficina)
+SUPPLI-EXPRESS-ESM,EN DISTRIBUCION,en_ruta,,false,alta,
+SUPPLI-EXPRESS-ESM,REAGENDADO,novedad,cliente,false,media,
+SUPPLI-EXPRESS-ESM,NO ENTREGADO,novedad,generica,false,alta,
+SUPPLI-EXPRESS-ESM,ENTREGADO,entregado,,true,alta,
+SUPPLI-EXPRESS-ESM,CASO CERRADO,sin_clasificar,,false,baja,Verificar resultado
+SUPPLI-EXPRESS-ESM,ANULADA,anulado,,true,alta,
+SUPPLI-EXPRESS-ESM,DEVUELTA A REMITENTE,devolucion,,true,alta,
+TCC,DIGITADA,pre_despacho,,false,alta,
+TCC,MERCANCIA RECOGIDA,en_ruta,,false,alta,
+TCC,EN RECIBO,en_ruta,,false,media,
+TCC,CARGADA,en_ruta,,false,alta,
+TCC,EN DESPACHO,en_ruta,,false,alta,
+TCC,EN TRASLADO NACIONAL,en_ruta,,false,alta,
+TCC,EN DISTRIBUCION,en_ruta,,false,alta,
+TCC,ENTREGADA A CONEXIONES,en_ruta,,false,alta,
+TCC,EN CONTINUACION,en_ruta,,false,media,
+TCC,EN AEROLINEA DE MIAMI,en_ruta,importacion,false,media,
+TCC,EN AEROLINEA DE COLOMBIA,en_ruta,importacion,false,media,
+TCC,EN PROCESO DE INSPECCION ADUANERA,en_ruta,importacion,false,media,
+TCC,MERCANCIA NACIONALIZADA,en_ruta,importacion,false,media,
+TCC,ENTREGADA,entregado,,true,alta,
+TCC,ENTREGADA CON BOOMERANG,entregado,,true,media,Boomerang = retorno de documentos firmados
+TCC,RELACIONADA PARA DEVOLVER BOOMERANG,sin_clasificar,,false,baja,Verificar: boomerang es documentos; no devolución del pedido
+TCC,EN TRASLADO NACIONAL CON BOOMERANG,sin_clasificar,,false,baja,Verificar boomerang
+TCC,EN BODEGA ORIGEN CON BOOMERANG,sin_clasificar,,false,baja,Verificar boomerang
+TCC,EN DISTRIBUCION CON BOOMERANG,sin_clasificar,,false,baja,Verificar boomerang
+TCC,ENTREGADA PARCIALMENTE,entregado,revisar,true,media,
+TCC,CUMPLIDO CON DEVOLUCION PARCIAL,entregado,revisar,true,media,
+TCC,EN DEVOLUCIÓN,devolucion,,false,alta,
+TCC,MERCANCÍA EN PROCESO DE INDEMNIZACIÓN,perdido,indemnizacion_proceso,false,alta,
+TCC,INDEMNIZACIÓN PAGADA,perdido,indemnizacion_pagada,true,alta,
+TCC,INDEMNIZACIÓN NEGADA,perdido,indemnizacion_negada,true,alta,
+TCC,MERCANCÍA RETENIDA POR LA DIAN,perdido,retenido,false,alta,
+TCC,REEMPLAZADA,sin_clasificar,,false,baja,Verificar significado
+TCC,ANULADA,anulado,,true,alta,
