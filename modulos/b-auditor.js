@@ -213,7 +213,7 @@
     var l = [];
     l.push('Reclamo por novedad no verificada — ' + (txt(o.carrier) || 'transportadora'));
     l.push('Guía: ' + (txt(o.tracking_code) || 'sin guía registrada') + ' · Pedido #' + o.order_id);
-    l.push('Novedad reportada: "' + txt(caso.n.raw_status) + '" el ' + f(caso.n.at) + '.');
+    l.push('Novedad reportada el ' + f(caso.n.at) + ': "' + txt(caso.n.raw_status) + '".');
     l.push('Destino: ' + (txt(o.dest_city) || '—') + (o.dest_department ? ', ' + o.dest_department : '') + '.');
     var r = S.resp[o.order_id];
     if (r && r.respuesta === 'no') l.push('El comprador confirma que no recibió visita del mensajero (respuesta del ' + f(r.at) + ').');
