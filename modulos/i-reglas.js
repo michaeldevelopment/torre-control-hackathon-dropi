@@ -200,13 +200,13 @@
 
   // ------------------------------------------------------------------ dibujo
   var CSS = '<style>' +
-    '[data-modulo="I"] h3{font-family:var(--display);font-size:16px;margin:26px 0 6px}' +
+    '[data-modulo="I"] h3{font-family:var(--display);font-size:var(--fs-h3);margin:26px 0 6px}' +
     '[data-modulo="I"] .i-resumen{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 4px}' +
-    '[data-modulo="I"] .i-resumen b{font-family:var(--display);font-size:20px;display:block}' +
-    '[data-modulo="I"] .i-aviso{border-left:3px solid var(--warn);background:var(--warn-soft);padding:10px 12px;margin:12px 0;font-size:14px;max-width:80ch}' +
+    '[data-modulo="I"] .i-resumen b{font-family:var(--display);font-size:var(--fs-h2);display:block}' +
+    '[data-modulo="I"] .i-aviso{border-left:3px solid var(--warn);background:var(--warn-soft);padding:10px 12px;margin:12px 0;font-size:var(--fs-body);max-width:80ch}' +
     '[data-modulo="I"] .i-r{color:var(--crit)}[data-modulo="I"] .i-s{color:var(--ok)}' +
-    '[data-modulo="I"] .i-prelim{border:1px dashed var(--line);border-radius:3px;padding:6px 12px;margin:6px 0;max-width:80ch;font-size:14px}' +
-    '[data-modulo="I"] details{margin-top:6px}[data-modulo="I"] summary{cursor:pointer;font-size:13px;color:var(--accent)}' +
+    '[data-modulo="I"] .i-prelim{border:1px dashed var(--line);border-radius:3px;padding:6px 12px;margin:6px 0;max-width:80ch;font-size:var(--fs-body)}' +
+    '[data-modulo="I"] details{margin-top:6px}[data-modulo="I"] summary{cursor:pointer;font-size:var(--fs-small);color:var(--accent)}' +
     '[data-modulo="I"] .i-claude{margin-top:10px;white-space:pre-wrap;max-width:80ch}' +
     '</style>';
   var estado = { sample: null, pidiendo: false, respuesta: '', error: '', seccion: null, ctx: null };

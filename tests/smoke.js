@@ -40,6 +40,24 @@ function check(nombre, ok, info) { console.log((ok ? 'OK   ' : 'FALLA') + '  ' +
     const s = d.querySelector('[data-modulo="' + id + '"]');
     check('Módulo ' + id + ' montado', s && s.classList.contains('activo'), s ? s.textContent.trim().slice(0, 80) : 'sin sección');
   });
+  check('todos los tamaños de texto salen de la escala --fs-*', !/font-size:\s*[\d.]+px/.test(html),
+    (html.match(/font-size:\s*[\d.]+px/g) || []).slice(0, 3).join(' | '));
+  const badges = Array.from(d.querySelectorAll('.marca'));
+  const malos = badges.filter(b => !/^sev-(alta|media|baja)$/.test(b.className.replace('marca ', '')) ||
+    !(b.dataset.pq || b.dataset.qh) || /undefined|NaN/.test((b.dataset.pq || '') + (b.dataset.qh || '')));
+  check(badges.length + ' marcas con color y tooltip', badges.length > 0 && malos.length === 0,
+    malos.slice(0, 2).map(b => b.className + ' ' + b.dataset.pq).join(' | '));
+  const ordenadas = Array.from(d.querySelectorAll('.marcas')).every(g =>
+    Array.from(g.children).map(b => ({ alta: 3, media: 2, baja: 1 }[b.className.split('sev-')[1]] || 0))
+      .every((v, i, a) => i === 0 || a[i - 1] >= v));
+  check('marcas ordenadas de mayor a menor severidad', ordenadas);
+  if (badges[0]) {
+    badges[0].dispatchEvent(new w.MouseEvent('mouseover', { bubbles: true }));
+    check('tooltip visible al pasar el mouse', !d.getElementById('tip').hidden &&
+      /Por qué|Qué hacer/.test(d.getElementById('tip').textContent));
+    badges[0].dispatchEvent(new w.MouseEvent('mouseout', { bubbles: true }));
+    check('tooltip se oculta al salir', d.getElementById('tip').hidden);
+  }
   const fila = d.querySelector('#t-en-ruta tr.fila');
   fila.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
   await esperar(150);

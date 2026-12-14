@@ -110,32 +110,39 @@
   }
 
   // ------------------------------------------------------------ interfaz
-  var NIVEL = { route: 'ruta', carrier_dept: 'transp.+depto', carrier: 'transportadora', global: 'global', defecto: 'defecto' };
   var GRUPOS = [
     ['atrasado', 'Atrasados', 'Ya pasaron la fecha "a más tardar". Revisa con la transportadora.'],
     ['hoy', 'Llegan hoy', ''],
     ['manana', 'Llegan mañana', 'Avisa hoy al cliente para que tenga el pago listo y alguien que reciba.'],
     ['despues', 'En 2 o más días', '']
   ];
-  var CSS = '[data-modulo="H"] h3{font-family:var(--display);font-size:15px;font-weight:600;margin:22px 0 4px;color:var(--ink)}' +
-    '[data-modulo="H"] h3 .n{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--muted);margin-left:6px}' +
+  var CSS = '[data-modulo="H"] h3{font-family:var(--display);font-size:var(--fs-h3);font-weight:600;margin:0;color:var(--ink)}' +
+    '[data-modulo="H"] h3 .n{font-family:var(--mono);font-size:var(--fs-micro);font-weight:500;color:var(--muted);margin-left:6px}' +
     '[data-modulo="H"] h3.atrasado{color:var(--crit)}' +
-    '[data-modulo="H"] .h-prec{display:flex;flex-wrap:wrap;gap:8px 22px;margin:10px 0 4px;font-size:13px;color:var(--muted)}' +
-    '[data-modulo="H"] .h-prec b{font-family:var(--display);font-size:20px;color:var(--ink);margin-right:4px}' +
-    '[data-modulo="H"] .h-av{color:var(--ok);font-family:var(--mono);font-size:11px;display:block;margin-top:6px}' +
+    '[data-modulo="H"] .h-g{border:1px solid var(--line);border-left:3px solid var(--line);border-radius:3px;margin-top:20px;overflow:hidden;background:var(--surface)}' +
+    '[data-modulo="H"] .h-g.atrasado{border-left-color:var(--crit)}' +
+    '[data-modulo="H"] .h-g.hoy{border-left-color:var(--ok)}' +
+    '[data-modulo="H"] .h-g.manana{border-left-color:var(--warn)}' +
+    '[data-modulo="H"] .h-cab{background:var(--surface-2);border-bottom:1px solid var(--line);padding:11px 14px}' +
+    '[data-modulo="H"] .h-cab .hint{margin:4px 0 0}' +
+    '[data-modulo="H"] .h-g thead th{padding-top:12px}' +
+    '[data-modulo="H"] .h-g tbody tr:last-child td{border-bottom:0}' +
+    // En móvil cada fila ya es una tarjeta: hay que despegarla del marco del grupo.
+    '@media (max-width:720px){[data-modulo="H"] .h-g .tablewrap{padding:10px 10px 0}}' +
+    '[data-modulo="H"] .h-prec{display:flex;flex-wrap:wrap;gap:8px 22px;margin:10px 0 0;padding-bottom:18px;border-bottom:1px solid var(--line);font-size:var(--fs-small);color:var(--muted)}' +
+    '[data-modulo="H"] .h-prec b{font-family:var(--display);font-size:var(--fs-h2);color:var(--ink);margin-right:4px}' +
+    '[data-modulo="H"] .h-av{color:var(--ok);font-family:var(--mono);font-size:var(--fs-micro);display:block;margin-top:6px}' +
     '[data-modulo="H"] .msgbox{margin-top:8px}' +
-    '[data-modulo="H"] .h-acc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}';
+    '[data-modulo="H"] .h-acc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}' +
+    '[data-modulo="H"] .h-dia{display:block;font-family:var(--display);font-size:var(--fs-h2);font-weight:600;line-height:1.2}';
 
   function fechaCorta(iso, util) { return util.fecha(iso); }
-
-  function respaldo(e, util) {
-    return e.tramos.map(function (t) {
-      var n = NIVEL[t.t.level] || t.t.level;
-      var txt = (t.estado === 'pre_despacho' ? 'pre-despacho' : 'en ruta') + ': ' + n;
-      txt += t.t.muestras ? ' (' + t.t.muestras + ' casos)' : ' (sin casos)';
-      if (t.t.sinP50) txt += ', sin tiempo típico';
-      return txt;
-    }).join(' · ');
+  function dia(iso) { var d = new Date(iso); return isNaN(d) ? '—' : d.toLocaleDateString('es-CO', { day: '2-digit', month: 'short' }); }
+  function hora(iso) { var d = new Date(iso); return isNaN(d) ? '—' : d.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' }); }
+  // "llega el 15 de dic, entre las 03:17 p. m. y las 09:41 a. m. del 16 de dic"
+  function franja(p50, p90) {
+    var d1 = dia(p50), d2 = dia(p90);
+    return 'llega el ' + d1 + ', entre las ' + hora(p50) + ' y las ' + hora(p90) + (d1 === d2 ? '' : ' del ' + d2);
   }
 
   function fila(e, ctx, avisos) {
@@ -153,9 +160,9 @@
     }
     var cuando = e.grupo === 'atrasado'
       ? '<span class="pill s2">' + u.esc(u.fmtH(e.horas_de_atraso)) + ' de atraso</span><span class="sub2">a más tardar ' + u.esc(fechaCorta(e.eta_p90, u)) + '</span>'
-      : '<span class="estado">' + u.esc(fechaCorta(e.eta_p50, u)) + '</span><span class="sub2">a más tardar ' + u.esc(fechaCorta(e.eta_p90, u)) + '</span>';
+      : '<span class="h-dia">' + u.esc(dia(e.eta_p50)) + '</span><span class="sub2">' + u.esc(franja(e.eta_p50, e.eta_p90)) + '</span>';
     return '<tr>' +
-      '<td data-label="Llegada">' + cuando + '<span class="sub2">' + u.esc(respaldo(e, u)) + '</span></td>' +
+      '<td data-label="Llegada">' + cuando + '</td>' +
       '<td data-label="Valor" class="num"><span class="valor">' + u.esc(u.plata(o.total)) + '</span></td>' +
       '<td data-label="Destino">' + u.esc(o.dest_city || '—') + '<span class="sub2">' + u.esc(o.carrier || '—') + '</span></td>' +
       '<td data-label="Estado">' + u.pillBase(e.estado) + '<span class="guia">' + u.esc(o.current.raw_status) + ' · lleva ' + u.esc(u.fmtH(e.lleva)) + '</span></td>' +
@@ -167,8 +174,7 @@
     var bl = ctx.engine.calculaBaselines(ctx.pedidos, ctx.cfg);
     var etas = calculaTodas(ctx.activos, bl, ctx.cfg, ctx.engine, ctx.ahora);
     var prec = calculaPrecision(ctx.pedidos, ctx.cfg, ctx.engine);
-    var html = '<b>Predicción de llegada</b><style>' + CSS + '</style>' +
-      '<p class="hint" style="margin-bottom:6px">Fecha probable (mitad de los casos llega antes) y "a más tardar" (9 de cada 10), para los pedidos en pre-despacho y en ruta. Sale de los tiempos normales de la ruta, la transportadora o el valor por defecto; al lado va cuántos casos los respaldan.</p>';
+    var html = '<b>Predicción de llegada</b><style>' + CSS + '</style>';
     html += '<div class="h-prec">' + (prec.pocos
       ? '<span>Precisión del modelo: pocos datos (' + u.esc(prec.casos) + ' casos entregados con historial completo; se necesitan ' + MIN_PRECISION + ').</span>'
       : '<span><b>' + u.esc(u.fmtH(prec.error_medio_horas)) + '</b>error medio frente a la entrega real</span>' +
@@ -181,11 +187,11 @@
       var del = etas.filter(function (e) { return e.grupo === g[0]; })
         .sort(function (a, b) { return g[0] === 'atrasado' ? b.horas_de_atraso - a.horas_de_atraso : Date.parse(a.eta_p50) - Date.parse(b.eta_p50); });
       if (!etas.length) return;
-      html += '<h3 class="' + g[0] + '">' + u.esc(g[1]) + '<span class="n">' + del.length + '</span></h3>' +
-        (g[2] && del.length ? '<p class="hint" style="margin:0 0 8px">' + u.esc(g[2]) + '</p>' : '') +
+      html += '<section class="h-g ' + g[0] + '"><div class="h-cab"><h3 class="' + g[0] + '">' + u.esc(g[1]) + '<span class="n">' + del.length + '</span></h3>' +
+        (g[2] && del.length ? '<p class="hint">' + u.esc(g[2]) + '</p>' : '') + '</div>' +
         '<div class="tablewrap"><table><thead><tr><th>Llegada</th><th>Valor</th><th>Destino</th><th>Estado</th><th>Acción</th></tr></thead><tbody>' +
         (del.length ? del.map(function (e) { return fila(e, ctx, st.avisos); }).join('') : '<tr><td colspan="5" class="vacio">Ninguno.</td></tr>') +
-        '</tbody></table></div>';
+        '</tbody></table></div></section>';
     });
     if (st.error) html += '<p class="nota" style="color:var(--crit)">' + u.esc(st.error) + '</p>';
     if (!(ctx.db && ctx.puedeEditar)) html += '<p class="nota">Sin base de datos o sin permiso: "Marcar como avisado" queda solo en esta vista y no se guarda.</p>';
@@ -209,7 +215,7 @@
   window.TorreModulos.registrar({
     id: 'H',
     modulo: 'eta',
-    version: '1.0.0',
+    version: '1.1.0',
     motivos: {
       ETA_LLEGA_MANANA: 'Llega mañana: avisar al cliente',
       ETA_ATRASADO: 'Atrasado: pasó la fecha "a más tardar"'

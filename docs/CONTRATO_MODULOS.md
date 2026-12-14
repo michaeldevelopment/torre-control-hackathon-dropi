@@ -19,7 +19,9 @@ Cada módulo es **un solo archivo** en `modulos/` que se registra en la página.
     modulo: 'auditor',       // nombre que va en flags.module
     version: '1.0.0',
     motivos: {               // etiquetas de tus reason_code (aparecen en las marcas de toda la página)
-      AUDITOR_PATRON_SOSPECHOSO: 'Patrón de novedad sospechoso'
+      AUDITOR_PATRON_SOSPECHOSO: 'Patrón de novedad sospechoso',
+      // o, si quieres fijar el color del badge: { texto: '…', severidad: 'alta' | 'media' | 'baja' }
+      AUDITOR_VISITA_NEGADA: { texto: 'El comprador niega la visita', severidad: 'alta' }
     },
     marcas(entrada) { return []; },   // opcional, ver sección 3
     montar(seccion, ctx) { },         // una vez, la primera vez que la página dibuja
@@ -45,7 +47,7 @@ Cada módulo es **un solo archivo** en `modulos/` que se registra en la página.
 | `ctx.puedeEditar` | `false` si quien mira no puede escribir |
 | `ctx.demo` | `true` si el modo demo está activo: **todo dato personal pasa por `ctx.util.enmascara`** |
 | `ctx.ahora` | ISO de este redibujado |
-| `ctx.util` | `esc`, `plata`, `fmtH`, `fecha`, `enmascara(tipo, valor)` (`'nombre'`, `'tel'`, `'dir'`), `pillBase(base)`, `htmlMarcas(marcas)`, `BASES`, `MOTIVOS` |
+| `ctx.util` | `esc`, `plata`, `fmtH`, `fecha`, `enmascara(tipo, valor)` (`'nombre'`, `'tel'`, `'dir'`), `pillBase(base)`, `htmlMarcas(marcas, pedido)`, `BASES`, `MOTIVOS` |
 | `ctx.abrirPedido(orderId)` | Abre el panel de detalle del pedido, con su línea de tiempo |
 | `ctx.escribeMarca(modulo, marca)` | Guarda una marca en `flags/<pedido>__<modulo>__<reason_code>`. Devuelve `false` sin base o sin permiso |
 
@@ -56,6 +58,8 @@ Hay dos formas, y se pueden combinar:
 1. **En vivo (preferida):** `marcas(entrada)` devuelve un arreglo. La página la llama en cada redibujado y mezcla las marcas con las del núcleo.
    - `entrada = { lista, baselines, cfg, engine, ahora }`. `lista` son los pedidos recalculados **sin** `_marcas` (evita depender de otras marcas).
    - Cada marca tiene la forma `{ order_id, flag: 'en_riesgo' | 'estancado' | '<otro>', reason_code, severity: 1-3, detail: {} }`. El campo `module` lo pone la página.
+   - `severidad` (opcional, `'alta' | 'media' | 'baja'`) define el color del badge: rojo = actuar hoy, ámbar = vigilar, gris = informativo. Si no la mandas, la página la saca del mapa central por `reason_code`. También se puede declarar por código en `motivos` (forma objeto) o en un mapa `severidad` del módulo; la de la marca manda.
+   - Lo que pongas en `detail` es lo que el tooltip del badge muestra en "Por qué": manda datos concretos (horas, valor, tasas, plazos), no texto de relleno.
    - Tiene que ser una función pura y rápida: sin red, sin base de datos, sin DOM.
 2. **Guardadas:** usa `ctx.escribeMarca(...)` cuando la marca depende de una acción del usuario (por ejemplo, "recordatorio enviado"). Desactívala escribiendo la misma ruta con `active: false`.
 

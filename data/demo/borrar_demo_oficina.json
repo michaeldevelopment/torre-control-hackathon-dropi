@@ -1,0 +1,1 @@
+[{"op": "delete", "path": "orders/93990003"}, {"op": "delete", "path": "orders/93990010"}, {"op": "delete", "path": "orders/93990011"}, {"op": "delete", "path": "orders/93990020"}, {"op": "delete", "path": "mod_oficina/93990010"}, {"op": "delete", "path": "mod_oficina/93990011"}, {"op": "delete", "path": "mod_oficina/93990020"}]

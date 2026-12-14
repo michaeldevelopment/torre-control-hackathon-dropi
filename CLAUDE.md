@@ -38,7 +38,7 @@ Ver [memoria/decision-arquitectura.md](memoria/decision-arquitectura.md) y [memo
 - Núcleo A: `index.html`, `engine.js`, `status-mapping.json`, `mock-escenario.json`, `tests/`.
 - Módulos: `modulos/b-auditor.js`, `f-oficina.js`, `h-eta.js`, `i-reglas.js`. **Cada agente toca solo el suyo.**
 - Contrato y prompts (`docs/CONTRATO_MODULOS.md`, `docs/prompts/`): solo Michael.
-- Publicar en el artifact se hace desde claude.ai con las herramientas de artifacts, no desde aquí.
+- Publicar en el artifact: herramienta Artifact con el `url` de [memoria/artifact.md](memoria/artifact.md); leer la versión viva primero.
 
 ## Comandos
 ```bash

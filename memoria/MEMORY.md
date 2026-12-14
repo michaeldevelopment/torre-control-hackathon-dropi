@@ -19,3 +19,8 @@
 - [pendientes-validar](pendientes-validar.md) — preguntas abiertas que bloquean el modo real o la entrega
 - [plan](plan.md) — cronograma hasta la entrega del lunes
 - [repositorio](repositorio.md) — estructura del repo, pruebas, trabajo en paralelo y cómo se publica
+- [decision-severidad-marcas](decision-severidad-marcas.md) — color de los badges por severidad (no por tipo) y el tooltip "por qué / qué hacer"
+- [escala-tipografica](escala-tipografica.md) — los 7 tamaños de texto, qué usa cada uno y cómo se baja en móvil
+- [datos-demo-oficina](datos-demo-oficina.md) — los 20 pedidos demo en oficina: qué traen, cómo se regeneran, se cargan y se borran
+- [decision-cola-oficina](decision-cola-oficina.md) — En oficina muestra solo el aviso que toca por pedido, con la regla de "saltado"
+- [datos-demo-eta](datos-demo-eta.md) — 4 pedidos demo en ruta que llegan hoy y mañana, para el módulo H

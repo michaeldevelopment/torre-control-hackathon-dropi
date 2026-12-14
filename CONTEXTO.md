@@ -39,6 +39,32 @@ Arquitectura: artifact + su base de datos + tarea programada de Claude. Sin serv
 - No llama ni chatea con clientes: Chatea Pro ya tiene agentes de WhatsApp y de voz. La torre decide qué decir y a quién.
 - No es un backend propio ni una app con login.
 
+## Datos demo En oficina
+4 pedidos ficticios en estado `en_oficina` (`93990003`, `93990010`, `93990011` y `93990020`: 9, 70, 79 y 140 h
+en oficina) con 3 registros de recordatorios del módulo F, para que la pestaña "En oficina" tenga casos de las
+tres etapas del plan sin llenarse. Con el pedido del escenario simulado que también está en oficina, la pestaña
+muestra 5. Viven en `data/demo/`, no en el escenario, y todos llevan `demo_oficina: true` para distinguirlos y borrarlos.
+
+- Regenerar las fechas (se desactualizan solos): `python data/demo/gen_demo_oficina.py`. Reancla cada línea de
+  tiempo a la hora actual de Bogotá, valida que cada estado crudo exista en `status-mapping.json` y que el último
+  mapee a `en_oficina`, y reescribe `borrar_demo_oficina.json`.
+- Cargarlos en la base del artifact: `ArtifactData` con `action: batch` y las ops de `data/demo/ofi_orders.json`
+  (4) y `data/demo/ofi_mods.json` (3); el `path` de cada op se parte en `collection` + `doc_id`
+  (`orders/93990001` → `orders` + `93990001`). Un archivo por llamada: el límite son 50 escrituras.
+- Borrarlos: las 7 ops de `data/demo/borrar_demo_oficina.json`, de la misma forma.
+
+## Datos demo En ruta (ETA)
+4 pedidos ficticios en ruta (`93990021`–`93990024`, con `demo_eta: true`) para que la pestaña "En ruta" tenga
+casos del módulo H: 2 que llegan hoy y 2 que llegan mañana, estos últimos con la marca `ETA_LLEGA_MANANA` y el
+mensaje de aviso para copiar. Uno es contraentrega y el otro pagado, para ver las dos versiones del mensaje.
+
+- Regenerarlos: `node data/demo/gen_demo_eta.js`. La ETA es el p50 del tramo en ruta menos lo que el pedido lleva
+  en el estado, así que el script fija la hora de llegada y despeja desde cuándo lleva en ruta. Usa `engine.js`
+  y los mismos pedidos de la página para sacar el p50, valida que cada estado crudo mapee a `en_ruta` y que el
+  pedido caiga en el grupo pedido. Por eso este generador es JS y el de oficina es Python.
+- Cargarlos y borrarlos: igual que los de oficina, con las ops de `data/demo/eta_orders.json` (4) y
+  `data/demo/borrar_demo_eta.json` (4).
+
 ## Vocabulario del cliente
 | Término | Significado |
 |---|---|

@@ -118,20 +118,18 @@
   function pct(x) { return Math.round(x * 100) + '%'; }
   function veces(t, g) { return g > 0 ? (t / g).toFixed(1).replace('.', ',') + '×' : '—'; }
   function subLbl(s) { return SUBTIPOS[s] || txt(s) || '—'; }
-  function cuenta(n, uno, varios) { return n + ' ' + (n === 1 ? uno : varios); }
   function digitos(t) { return txt(t).replace(/\D/g, ''); }
 
   function css() {
     var p = '[data-modulo="B"] ';
     return '<style>' +
-      p + '.aud-resumen{font-family:var(--display);font-size:16px;margin:8px 0 2px;color:var(--ink)}' +
       p + '.aud-aviso{border-left:3px solid var(--warn);padding:6px 10px;margin:10px 0;background:var(--surface-2)}' +
-      p + 'h4{font-family:var(--display);font-weight:600;font-size:14px;margin:22px 0 6px;color:var(--ink)}' +
-      p + '.aud-est{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:2px;padding:2px 6px;white-space:nowrap}' +
+      p + 'h4{font-family:var(--display);font-weight:600;font-size:var(--fs-h3);margin:22px 0 6px;color:var(--ink)}' +
+      p + '.aud-est{font-family:var(--mono);font-size:var(--fs-micro);border:1px solid var(--line);border-radius:2px;padding:2px 6px;white-space:nowrap}' +
       p + '.aud-est.anomalo{color:var(--crit);border-color:var(--crit)}' +
       p + '.aud-est.pocos,' + p + '.aud-est.referencia{color:var(--muted)}' +
       p + '.aud-est.normal{color:var(--ok);border-color:var(--ok)}' +
-      p + '.aud-ver{font-family:var(--mono);font-size:11px;padding:5px 9px;color:var(--accent);border-color:var(--accent)}' +
+      p + '.aud-ver{font-family:var(--mono);font-size:var(--fs-micro);padding:5px 9px;color:var(--accent);border-color:var(--accent)}' +
       p + '.aud-panel td{background:var(--surface)}' +
       p + '.aud-panel .msgbox{margin:8px 0}' +
       p + '.aud-panel .msgbox p{white-space:pre-line}' +
@@ -265,16 +263,9 @@
     var ids = {};
     ctx.pedidos.forEach(function (o) { ids[o.order_id] = true; });
     var anomalos = a.grupos.filter(function (g) { return g.estado === 'anomalo'; });
-    var sosp = marcas({ lista: ctx.pedidos, engine: ctx.engine }).length;
-    var negadas = Object.keys(S.resp).filter(function (k) { return ids[k] && S.resp[k].respuesta === 'no'; }).length;
 
-    var h = '<b>Auditor de novedades</b>';
+    var h = '<b>Patrones anómalos</b>';
     if (!a.total) { sec.innerHTML = h + '<p class="vacio">Todavía no hay pedidos para auditar.</p>' + css(); return; }
-    h += '<p class="aud-resumen">' + e(cuenta(anomalos.length, 'combinación anómala', 'combinaciones anómalas') + ' · ' +
-      cuenta(sosp, 'novedad activa con patrón sospechoso', 'novedades activas con patrón sospechoso') + ' · ' +
-      cuenta(negadas, 'visita negada', 'visitas negadas')) + '</p>';
-    h += '<span class="sub2">' + e('Promedio de la cuenta: ' + pct(a.global) + ' de los pedidos tuvo al menos una novedad (' + a.conNov + ' de ' + a.total + ', incluye históricos). ' +
-      'Anómalo = tasa ≥ ' + FACTOR + '× el promedio con al menos ' + MIN_PEDIDOS + ' pedidos.') + '</span>';
     var pocos = a.grupos.filter(function (g) { return g.estado === 'pocos'; }).length;
     if (!anomalos.length) {
       h += '<p class="aud-aviso">' + e('Sin combinaciones anómalas por ahora. Con ' + a.total + ' pedidos y ' + a.conNov + ' con novedad hay pocos datos: ' +
